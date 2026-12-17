@@ -4,31 +4,13 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title class="en">Henry Wang | Economics, Data Science</title>
-    <script src="https://cdn.tailwindcss.com"></script>
-    <!-- Updated Font Awesome to v6 -->
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
-    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&family=Open+Sans:wght@300;400;600&display=swap" rel="stylesheet">
-    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@300;400;500;600&family=Newsreader:opsz,wght@6..72,300;6..72,400;6..72,500&display=swap" rel="stylesheet">
-    <link href="https://fonts.googleapis.com/icon?family=Material+Icons" rel="stylesheet">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="css/home-v2.css">
 
     <script>
-        // tailwind general part
-        tailwind.config = {
-            theme: {
-                extend: {
-                    colors: {
-                        primary: '#165DFF',
-                        secondary: '#FF7D00',
-                        dark: '#1E293B',
-                        light: '#F8FAFC'
-                    },
-                    fontFamily: {
-                        inter: ['Inter', 'sans-serif'],
-                    },
-                }
-            }
-        }
         
         // email click part
         document.addEventListener('DOMContentLoaded', function() {
@@ -67,785 +49,36 @@
         })
         
     </script>
-    <style type="text/tailwindcss">
-        @layer utilities {
-            .content-auto {
-                content-visibility: auto;
-            }
-            .text-shadow {
-                text-shadow: 0 2px 4px rgba(0,0,0,0.1);
-            }
-            .transition-transform-opacity {
-                transition-property: transform, opacity;
-            }
-            .bg-gradient-blue {
-                background: linear-gradient(135deg, #165DFF 0%, #0047AB 100%);
-            }
-            @keyframes fadeIn {
-                from { opacity: 0; transform: translateY(10px); }
-                to { opacity: 1; transform: translateY(0); }
-            }
-            @keyframes fadeOut {
-                from { opacity: 1; transform: translateY(0); }
-                to { opacity: 0; transform: translateY(10px); }
-            }
-            .animate-fade-in {
-                animation: fadeIn 0.3s ease-out forwards;
-            }
-            .animate-fade-out {
-                animation: fadeOut 0.3s ease-out forwards;
-            }
-        }
-        
-    </style>
-
-    <!-- Phase 2.2 monochrome editorial system -->
-    <style>
-        :root {
-            --paper: #f4f4f1;
-            --paper-deep: #e9e9e5;
-            --paper-light: #fafaf8;
-            --ink: #11110f;
-            --muted-ink: #41413d;
-            --rule: #c9c9c3;
-            --accent: #11110f;
-            --accent-soft: #e2e2de;
-            --serif: "Newsreader", "Noto Serif SC", Georgia, serif;
-            --sans: "DM Sans", "Noto Sans SC", Arial, sans-serif;
-            --ease-editorial: cubic-bezier(.22, .61, .36, 1);
-        }
-
-        html { scroll-behavior: smooth; }
-
-        body {
-            background:
-                radial-gradient(circle at 14% 8%, rgba(255,255,255,.72), transparent 30rem),
-                radial-gradient(circle at 88% 44%, rgba(0,0,0,.035), transparent 34rem),
-                var(--paper) !important;
-            color: var(--ink) !important;
-            font-family: var(--sans) !important;
-            font-weight: 400;
-            letter-spacing: -.012em;
-        }
-
-        body::before {
-            content: "";
-            position: fixed;
-            inset: 0;
-            pointer-events: none;
-            z-index: 9999;
-            opacity: .016;
-            background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 180 180' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.7' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='.24'/%3E%3C/svg%3E");
-        }
-
-        ::selection { background: var(--accent-soft); color: var(--ink); }
-        .text-primary, .text-secondary { color: var(--accent) !important; }
-        [class*="bg-primary"], [class*="bg-secondary"] { background-color: var(--accent-soft) !important; }
-        [class*="border-primary"], [class*="border-secondary"] { border-color: var(--accent) !important; }
-        .container { max-width: 1180px !important; }
-
-        #navbar {
-            background: var(--paper) !important;
-            border-bottom: 1px solid color-mix(in srgb, var(--rule) 78%, transparent);
-            box-shadow: none !important;
-            backdrop-filter: none;
-        }
-        #navbar .h-16 { height: 4.75rem !important; }
-        #navbar a, #navbar button { transition: color 320ms var(--ease-editorial), border-color 320ms var(--ease-editorial), background 320ms var(--ease-editorial) !important; }
-        #navbar nav > a { position: relative; color: var(--muted-ink) !important; font-size: .72rem; letter-spacing: .12em; text-transform: uppercase; font-weight: 500 !important; }
-        #navbar nav > a::after { content: ""; position: absolute; left: 0; right: 100%; bottom: -.45rem; height: 1px; background: var(--accent); transition: right 360ms var(--ease-editorial); pointer-events: none; }
-        #navbar nav > a:hover { color: var(--ink) !important; }
-        #navbar nav > a:hover::after { right: 0; }
-        #navbar > .container > div > a[href="#home"] > span { color: var(--ink) !important; font-family: var(--serif); font-size: 1.45rem !important; font-weight: 400 !important; letter-spacing: -.03em; text-transform: none; }
-        #navbar [id^="lang-"] { border: 1px solid var(--rule); border-radius: 0 !important; background: transparent !important; color: var(--muted-ink) !important; font-size: .68rem; letter-spacing: .08em; }
-        #navbar [id^="lang-"].bg-primary { border-color: var(--accent) !important; color: var(--accent) !important; }
-        #mobile-menu { background: var(--paper) !important; border-bottom: 1px solid var(--rule); box-shadow: none !important; }
-
-        main > section { position: relative; background: transparent !important; padding-top: 6.75rem !important; padding-bottom: 6.75rem !important; border-bottom: 1px solid var(--rule); box-shadow: inset 0 1px rgba(255,255,255,.6); }
-        main > section:nth-of-type(even) { background: color-mix(in srgb, var(--paper-deep) 55%, var(--paper)) !important; }
-
-        #home { padding-top: 9.5rem !important; min-height: 90vh; display: flex; align-items: center; }
-        #home .lg\:w-1\/2:first-child { padding-right: clamp(0rem, 4vw, 4.5rem); }
-        #home h1 { font-family: var(--serif); font-weight: 300 !important; letter-spacing: -.045em; line-height: .96 !important; }
-        #home h1 strong { font-weight: 400; font-style: italic; }
-        #home h1 .text-primary { color: var(--accent) !important; margin-bottom: .85rem; font-family: var(--sans); font-size: clamp(.75rem, 1vw, .9rem); font-weight: 500; letter-spacing: .18em; text-transform: uppercase; }
-        #home p, #home .text-gray-600 { color: var(--muted-ink) !important; }
-        #home .home-intro { max-width: 38rem; border-left: 1px solid var(--ink); padding-left: 1rem; color: var(--muted-ink); font-size: .98rem; line-height: 1.65; }
-        #home a[target="_blank"][class*="border"] { border: 0 !important; border-bottom: 1px solid var(--accent) !important; border-radius: 0 !important; padding: .55rem 0 !important; background: transparent !important; color: var(--accent) !important; }
-        #home .w-64 { width: min(25rem, 78vw) !important; height: min(31rem, 98vw) !important; }
-        #home .w-64 > div:first-child { display: none; }
-        #home .w-64 img { border-radius: 0 !important; box-shadow: none !important; filter: none !important; transform: none !important; transition: none !important; }
-        #home .mt-6.md\:mt-12 { border-top: 1px solid var(--rule); padding-top: 1.5rem; }
-        #home .mt-6.md\:mt-12 img { border-radius: 0 !important; box-shadow: none !important; filter: none !important; transform: none !important; }
-
-        section > .container > .text-center { text-align: left !important; display: grid; grid-template-columns: minmax(0, 1fr) auto; align-items: end; gap: 2rem; margin-bottom: 3.75rem !important; }
-        section > .container > .text-center h2 { font-family: var(--serif); font-size: clamp(3rem, 5.4vw, 5.25rem) !important; font-weight: 300 !important; line-height: .92; letter-spacing: -.048em; margin: 0 !important; }
-        section > .container > .text-center > div { width: 5rem !important; height: 1px !important; margin: 0 0 .7rem !important; border-radius: 0 !important; background: var(--accent) !important; }
-
-        #about > .container > .grid { grid-template-columns: minmax(0, .78fr) minmax(0, 1.22fr); gap: clamp(3rem, 7vw, 7rem) !important; align-items: start !important; }
-        #about img { position: relative; border-radius: 0 !important; box-shadow: none !important; filter: none !important; outline: 0 !important; transform: none !important; transition: none !important; }
-        #about .about-bio { color: var(--muted-ink) !important; font-family: var(--serif); font-size: 1.05rem; line-height: 1.62 !important; }
-        #about .about-bio p + p { margin-top: 1.1rem; }
-        #about strong { color: var(--ink); font-weight: 500; }
-        #about h3, #experience h3, #contact h3 { font-family: var(--serif); font-weight: 400 !important; letter-spacing: -.02em; }
-        #about h3 > div, #experience h3 > div { width: 1.8rem !important; height: 1.8rem !important; border-radius: 0 !important; background: transparent !important; border: 1px solid var(--rule); color: var(--accent) !important; }
-        #about .skills-index { margin-top: 1.5rem; }
-        #about .grid.grid-cols-2 { gap: 0 !important; border-top: 1px solid var(--ink); }
-        #about .grid.grid-cols-2 > div { background: transparent !important; border-bottom: 1px solid var(--rule); border-radius: 0 !important; padding: .85rem .25rem !important; box-shadow: none !important; }
-        #about .grid.grid-cols-2 > div:nth-child(odd) { border-right: 1px solid var(--rule); padding-right: 1.2rem !important; }
-        #about .grid.grid-cols-2 > div:nth-child(even) { padding-left: 1.2rem !important; }
-
-        #experience .grid.md\:grid-cols-2 { gap: clamp(3rem, 7vw, 7rem) !important; }
-        #experience .space-y-8 { border-top: 1px solid var(--ink); }
-        #experience .space-y-8 > div { background: transparent !important; border: 0 !important; border-bottom: 1px solid var(--rule) !important; border-radius: 0 !important; box-shadow: none !important; padding: 1.5rem .1rem !important; transition: border-color 320ms var(--ease-editorial) !important; }
-        #experience .space-y-8 > div:hover { border-color: var(--ink) !important; }
-        #experience h4 { font-family: var(--serif); font-size: 1.3rem !important; line-height: 1.18; font-weight: 500 !important; }
-        #experience h4 + p { color: var(--accent) !important; font-size: .74rem; letter-spacing: .07em; text-transform: uppercase; margin-top: .35rem; }
-        #experience [class*="bg-gray-100"] { background: transparent !important; border-radius: 0 !important; border-bottom: 1px solid var(--rule); padding: .15rem 0 !important; white-space: nowrap; font-family: var(--serif); font-style: italic; }
-        #experience ul { color: #343430 !important; font-size: .91rem; line-height: 1.52; }
-        #experience li::marker { color: var(--accent); font-size: .62em; }
-
-        #projects .grid.sm\:grid-cols-2 { gap: 2rem 1.5rem !important; perspective: 1200px; }
-        #projects .grid.sm\:grid-cols-2 > .group { --project-rx: 0deg; --project-ry: 0deg; --project-lift: 0px; --project-scale: 1; border-radius: 0 !important; border: 1px solid var(--rule); background: var(--paper-light) !important; overflow: hidden; transform: perspective(900px) translateY(var(--project-lift)) rotateX(var(--project-rx)) rotateY(var(--project-ry)) scale(var(--project-scale)) !important; transform-style: preserve-3d; box-shadow: 0 2px 0 rgba(0,0,0,.045); transition: transform 380ms var(--ease-editorial), box-shadow 380ms var(--ease-editorial), border-color 380ms var(--ease-editorial) !important; }
-        #projects .grid.sm\:grid-cols-2 > .group:hover, #projects .grid.sm\:grid-cols-2 > .group:focus-within { --project-lift: -4px; --project-scale: 1.012; border-color: #8a8a84; box-shadow: 0 12px 24px rgba(0,0,0,.1), 0 3px 0 rgba(0,0,0,.08); outline: none; }
-        #projects img { filter: none !important; transition: transform 420ms var(--ease-editorial) !important; }
-        #projects .group:hover img, #projects .group:focus-within img { transform: scale(1.016); }
-        #projects .p-6 { padding: 1.2rem 1.25rem !important; }
-        #projects h3 { font-family: var(--serif); font-weight: 500 !important; font-size: 1.35rem !important; }
-        #projects .absolute.inset-0 { background: rgba(250,250,248,.985) !important; color: var(--ink) !important; padding: 1.45rem !important; pointer-events: none; transition: opacity 340ms var(--ease-editorial) !important; }
-        #projects .group:hover .absolute.inset-0, #projects .group:focus-within .absolute.inset-0 { opacity: 1; pointer-events: auto; }
-        #projects .absolute.inset-0 li, #projects .absolute.inset-0 p { color: #282825 !important; line-height: 1.45; }
-        #projects [class*="rounded-full"], #projects [class*="rounded-md"] { border-radius: 0 !important; background: transparent !important; border-bottom: 1px solid var(--rule); }
-
-        #interests .grid { border-top: 1px solid var(--ink); display: grid !important; grid-template-columns: 2fr repeat(4, 1fr) !important; gap: 0 !important; }
-        #interests .grid > div { background: transparent !important; border-radius: 0 !important; border-bottom: 1px solid var(--rule); padding: 1.5rem .75rem !important; transition: background 340ms var(--ease-editorial) !important; }
-        #interests .grid > div:first-child { min-height: 12rem; padding: 2rem 1.25rem !important; text-align: left !important; border-right: 1px solid var(--ink); }
-        #interests .grid > div:first-child > a { inset: 0 !important; width: auto !important; height: auto !important; border-radius: 0 !important; background: transparent !important; color: var(--ink) !important; }
-        #interests .grid > div:first-child > a i { position: absolute; top: 1.25rem; right: 1.25rem; }
-        #interests .grid > div:not(:first-child) { display: block; text-align: left !important; padding: 1.35rem .85rem !important; }
-        #interests .grid > div:not(:first-child) .w-16 { display: none; }
-        #interests .grid > div:not(:first-child) h3 { margin-bottom: .35rem !important; }
-        #interests .grid > div:hover { background: var(--accent-soft) !important; }
-        #interests .w-16 { background: transparent !important; border: 1px solid var(--rule); border-radius: 50% !important; color: var(--accent) !important; }
-        #interests h3 { font-family: var(--serif); font-size: 1.2rem; font-weight: 400 !important; }
-
-        #contact .grid.grid-cols-1.md\:grid-cols-3 { border-top: 1px solid var(--ink); }
-        #contact .md\:col-span-2, #contact .md\:col-span-1 { background: transparent !important; border-radius: 0 !important; box-shadow: none !important; padding-left: .2rem !important; padding-right: .2rem !important; }
-        #contact .w-12 { width: 2rem !important; height: 2rem !important; background: transparent !important; border: 1px solid var(--rule); color: var(--accent) !important; }
-        #contact a { color: var(--muted-ink) !important; }
-        #contact a:hover { color: var(--accent) !important; }
-        #contact .flex.flex-col a { justify-content: flex-start !important; border-radius: 0 !important; background: transparent !important; border-bottom: 1px solid var(--rule); color: var(--ink) !important; transform: none !important; box-shadow: none !important; }
-        #contact .flex.flex-col a:hover { padding-left: 1.2rem !important; border-color: var(--accent); }
-
-        footer { background: var(--ink) !important; color: var(--paper) !important; border-top: 1px solid var(--ink); }
-        footer h3 { font-family: var(--serif); font-weight: 400 !important; }
-        footer a, footer p, footer i { color: #bdb5a9 !important; }
-        footer a:hover { color: var(--paper) !important; }
-        .text-green-500, .text-red-500 { color: var(--ink) !important; }
-        :focus-visible { outline: 1px solid var(--ink) !important; outline-offset: 4px; }
-        a, button, img, [class*="transition"] { transition-duration: 360ms !important; transition-timing-function: var(--ease-editorial) !important; }
-
-        @media (max-width: 767px) {
-            main > section { padding-top: 5.25rem !important; padding-bottom: 5.25rem !important; }
-            #home { padding-top: 7.5rem !important; }
-            section > .container > .text-center { grid-template-columns: 1fr; gap: 1.5rem; margin-bottom: 3.5rem !important; }
-            #about > .container > .grid { grid-template-columns: 1fr; }
-            #about img { max-height: 32rem; object-fit: cover; }
-            #experience .flex.justify-between.items-start { gap: 1rem; flex-direction: column; }
-            #projects .grid.sm\:grid-cols-2 { gap: 3rem; }
-            #interests .grid { grid-template-columns: repeat(2, 1fr) !important; }
-            #interests .grid > div { text-align: left !important; display: grid; grid-template-columns: auto 1fr; column-gap: 1rem; align-items: center; }
-            #interests .grid > div:first-child { grid-column: 1 / -1; border-right: 0; }
-            #interests .grid > div:not(:first-child) { display: block; }
-            #interests .grid > div > p { grid-column: 2; }
-            #interests .w-16 { grid-row: 1 / span 2; margin: 0 !important; }
-        }
-
-        @media (pointer: coarse) {
-            #projects .grid.sm\:grid-cols-2 > .group:hover, #projects .grid.sm\:grid-cols-2 > .group:focus-within { transform: none !important; }
-            #projects .group:focus-within .absolute.inset-0 { opacity: 1; pointer-events: auto; }
-        }
-
-        @media (prefers-reduced-motion: reduce) {
-            html { scroll-behavior: auto; }
-            *, *::before, *::after { scroll-behavior: auto !important; transition-duration: .01ms !important; animation-duration: .01ms !important; animation-iteration-count: 1 !important; }
-            #projects .grid.sm\:grid-cols-2 > .group, #projects .grid.sm\:grid-cols-2 > .group:hover, #projects .grid.sm\:grid-cols-2 > .group:focus-within, #projects .group:hover img, #projects .group:focus-within img { transform: none !important; }
-        }
-
-        /* Phase 3: cinematic, photography-led editorial layer */
-        :root {
-            --hero-image: url("img/hero-ocean.jpg");
-            --photography-placeholder-image: url("img/hero-ocean.jpg");
-            --cyan: #9fc4ca;
-            --charcoal: #171918;
-            --soft-black: #0d0f0f;
-            --off-white: #f3f2ed;
-            --cyan-label-size-en: .74rem;
-            --cyan-label-size-zh: .84rem;
-            --cyan-label-line-height: 1.25;
-        }
-
-        body { background: var(--off-white) !important; }
-        body::before { opacity: .01; }
-
-        #navbar {
-            background: rgba(13,15,15,.92) !important;
-            border-bottom-color: rgba(255,255,255,.14);
-            color: white !important;
-        }
-        #navbar a, #navbar button, #navbar nav > a,
-        #navbar > .container > div > a[href="#home"] > span { color: rgba(255,255,255,.86) !important; }
-        #navbar nav > a:hover, #navbar a:hover, #navbar button:hover { color: white !important; }
-        #navbar nav > a::after { background: var(--cyan); }
-        #navbar [id^="lang-"] { border-color: rgba(255,255,255,.3); color: white !important; }
-        #navbar [id^="lang-"].bg-primary { border-color: var(--cyan) !important; color: var(--cyan) !important; }
-        #mobile-menu { background: rgba(13,15,15,.98) !important; border-bottom-color: rgba(255,255,255,.14); }
-        #mobile-menu a { background: transparent !important; border-bottom: 1px solid rgba(255,255,255,.1); border-radius: 0 !important; color: rgba(255,255,255,.86) !important; }
-
-        #home {
-            min-height: 100svh;
-            padding: 0 !important;
-            display: block;
-            position: relative;
-            isolation: isolate;
-            background: var(--soft-black) var(--hero-image) center 30% / cover no-repeat fixed !important;
-            color: white !important;
-            border: 0;
-        }
-        #home::before {
-            content: "";
-            position: absolute;
-            inset: 0;
-            z-index: -1;
-            pointer-events: none;
-            background: linear-gradient(90deg, rgba(8,10,10,.82) 0%, rgba(8,10,10,.55) 45%, rgba(8,10,10,.24) 72%, rgba(8,10,10,.45) 100%);
-        }
-        #home::after {
-            content: "";
-            position: absolute;
-            inset: auto 0 0;
-            height: 42%;
-            z-index: -1;
-            pointer-events: none;
-            background: linear-gradient(to top, rgba(8,10,10,.86), transparent);
-        }
-        #home .hero-shell {
-            min-height: 100svh;
-            display: grid;
-            align-content: end;
-            padding-top: 9rem;
-            padding-bottom: clamp(3rem, 7vw, 6.5rem);
-        }
-        #home .hero-copy { max-width: 54rem; }
-        #home .hero-kicker { color: var(--cyan) !important; font-size: var(--cyan-label-size-en); line-height: var(--cyan-label-line-height); letter-spacing: .24em; text-transform: uppercase; font-weight: 500; }
-        #home h1 { color: white !important; font-size: 40px !important; line-height: 1 !important; letter-spacing: -.025em; margin-top: 1.2rem; white-space: nowrap; }
-        #home .hero-identity { max-width: 37rem; margin-top: 2.15rem; color: rgba(255,255,255,.82) !important; font-size: clamp(1.05rem, 1.8vw, 1.45rem); line-height: 1.55; font-weight: 300; }
-        #home .hero-actions { display: flex; flex-wrap: wrap; gap: 1.25rem 2rem; align-items: center; margin-top: 2.25rem; }
-        #home .hero-actions > a { color: white !important; border: 0 !important; border-bottom: 1px solid rgba(255,255,255,.5) !important; padding: .45rem 0 !important; border-radius: 0 !important; background: transparent !important; font-size: .72rem; letter-spacing: .14em; text-transform: uppercase; }
-        #home .hero-actions > a:hover { color: var(--cyan) !important; border-color: var(--cyan) !important; }
-        #home .hero-social { display: flex; gap: 1rem; margin-left: .5rem; }
-        #home .hero-social a { color: rgba(255,255,255,.75); font-size: 1.15rem; }
-        #home .hero-social a:hover { color: var(--cyan); }
-        #home .hero-index {
-            margin-top: clamp(3.5rem, 8vw, 7rem);
-            display: grid;
-            grid-template-columns: repeat(3, minmax(0,1fr));
-            border-top: 1px solid rgba(255,255,255,.3);
-        }
-        #home .hero-index a { min-height: 9.35rem; padding: 1.45rem 1.2rem 1.25rem 0; color: white; border-right: 1px solid rgba(255,255,255,.18); display: flex; flex-direction: column; justify-content: space-between; }
-        #home .hero-index a:not(:first-child) { padding-left: 1.2rem; }
-        #home .hero-index a:last-child { border-right: 0; }
-        #home .hero-index-label { color: var(--cyan); font-size: var(--cyan-label-size-en); line-height: var(--cyan-label-line-height); letter-spacing: .2em; text-transform: uppercase; }
-        #home .hero-index-title { margin: .45rem 0 .2rem; font-family: var(--serif); font-size: clamp(1.35rem,2vw,2rem); font-weight: 300; line-height: 1.05; }
-        #home .hero-index-description { margin-bottom: .7rem; color: rgba(255,255,255,.56); font-family: var(--sans); font-size: .76rem; line-height: 1.35; letter-spacing: .015em; }
-        #home .hero-index-arrow { opacity: .55; transition: transform 300ms var(--ease-editorial), opacity 300ms var(--ease-editorial); }
-        #home .hero-index a:hover .hero-index-arrow { opacity: 1; transform: translateX(5px); }
-
-        main > section:not(#home) { background: var(--off-white) !important; }
-        main > section:nth-of-type(even):not(#home) { background: #e8e9e6 !important; }
-        section > .container > .text-center h2 { color: var(--charcoal) !important; }
-        section > .container > .text-center > div { background: var(--cyan) !important; width: 3rem !important; }
-        #projects .grid.sm\:grid-cols-2 { gap: 2rem !important; }
-        #projects .grid.sm\:grid-cols-2 > .group {
-            border: 1px solid var(--rule);
-            background: var(--paper-light) !important;
-            color: var(--ink);
-            box-shadow: 0 2px 0 rgba(0,0,0,.045);
-        }
-        #projects img { height: 12rem !important; opacity: 1; filter: none !important; }
-        #projects .p-6 {
-            position: static;
-            color: var(--ink);
-            background: transparent;
-            padding: 1.2rem 1.25rem !important;
-        }
-        #projects .p-6 h3 { color: var(--ink) !important; }
-        #projects .p-6 p { color: var(--muted-ink) !important; font-size: inherit; }
-        #projects .p-6 [class*="rounded-full"] { color: #4c7379 !important; border-color: var(--rule); }
-        #projects .absolute.inset-0 { background: rgba(241,242,238,.985) !important; }
-        #projects .grid.sm\:grid-cols-2 > .group:hover { border-color: #8a8a84 !important; box-shadow: 0 12px 24px rgba(0,0,0,.1), 0 3px 0 rgba(0,0,0,.08); }
-        #interests .grid > div:first-child { min-height: 12rem; background: transparent !important; color: var(--ink); }
-        #interests .grid > div:first-child h3 { color: var(--ink) !important; }
-        #interests .grid > div:first-child p { color: var(--muted-ink) !important; }
-        #interests .grid > div:first-child > a { color: var(--ink) !important; }
-        #interests .grid > div:first-child .w-16 { border-color: var(--rule); color: #4c7379 !important; }
-        #contact .grid.grid-cols-1.md\:grid-cols-3, #experience .space-y-8, #about .grid.grid-cols-2, #interests .grid { border-top-color: var(--charcoal); }
-        .text-primary, .text-secondary { color: #4c7379 !important; }
-
-        @media (max-width: 767px) {
-            #home { background-attachment: scroll !important; background-position: 58% center !important; }
-            #home::before { background: rgba(8,10,10,.62); }
-            #home .hero-shell { min-height: 100svh; padding-top: 7.5rem; padding-bottom: 2rem; }
-            #home h1 { font-size: 40px !important; }
-            #home .hero-index { grid-template-columns: 1fr; }
-            #home .hero-index a { min-height: 6.75rem; border-bottom: 1px solid rgba(255,255,255,.18); }
-            #home .hero-index a { padding-left: 0 !important; border-right: 0; }
-            #projects .grid.sm\:grid-cols-2 { display: grid !important; grid-template-columns: 1fr; }
-            #projects img { height: 12rem !important; }
-        }
-
-        @media (min-width: 640px) {
-            #projects .grid.sm\:grid-cols-2 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-        }
-
-        @media (min-width: 1024px) {
-            #projects .grid.sm\:grid-cols-2 { grid-template-columns: repeat(3, minmax(0, 1fr)); }
-        }
-
-        /* Current revision: dark editorial sections and image-frame research cards */
-        body { background: var(--soft-black) !important; color: var(--off-white) !important; }
-        body::before { opacity: .008; }
-        main { display: flex; flex-direction: column; }
-        #home { order: 1; }
-        #interests { order: 2; }
-        #experience { order: 3; }
-        #projects { order: 4; }
-        #contact { order: 5; }
-
-        #home .hero-main {
-            display: grid;
-            grid-template-columns: minmax(0, .9fr) minmax(22rem, .72fr);
-            gap: clamp(3rem, 8vw, 8rem);
-            align-items: end;
-        }
-        #home .hero-copy { max-width: 38rem; }
-        #home .hero-about {
-            max-width: 31rem;
-            padding-left: clamp(1.25rem, 3vw, 2.5rem);
-            border-left: 1px solid rgba(255,255,255,.34);
-            color: rgba(255,255,255,.82);
-            font-family: var(--serif);
-            font-size: clamp(1rem, 1.25vw, 1.16rem);
-            line-height: 1.62;
-        }
-        #home .hero-about-label {
-            margin-bottom: 1rem;
-            color: var(--cyan) !important;
-            font-family: var(--sans);
-            font-size: var(--cyan-label-size-en);
-            line-height: var(--cyan-label-line-height);
-            font-weight: 500;
-            letter-spacing: .2em;
-            text-transform: uppercase;
-        }
-        #home .hero-about > p:not(.hero-about-label) { color: rgba(255,255,255,.84) !important; }
-        #home .hero-kicker .zh:not(.hidden),
-        #home .hero-about-label .zh:not(.hidden),
-        #home .hero-index-label .zh:not(.hidden),
-        .interest-label .zh:not(.hidden) { font-size: var(--cyan-label-size-zh); letter-spacing: .14em; }
-        #home .hero-index { margin-top: clamp(2.5rem, 5vw, 4.5rem); }
-
-        main > section:not(#home) {
-            background: #101211 !important;
-            color: var(--off-white) !important;
-            border-bottom-color: rgba(255,255,255,.13);
-            box-shadow: none;
-        }
-        main > section:nth-of-type(even):not(#home) { background: #151817 !important; }
-        section > .container > .text-center h2,
-        #experience h3, #experience h4, #interests h3, #contact h3, #contact h4 {
-            color: var(--off-white) !important;
-        }
-        section > .container > .text-center > div { background: var(--cyan) !important; }
-        #experience .grid.md\:grid-cols-2 { position: relative; grid-template-columns: repeat(2, minmax(0,1fr)); }
-        #experience .education-location { margin-top: .28rem; color: rgba(255,255,255,.5) !important; font-family: var(--sans); font-size: .72rem; line-height: 1.35; letter-spacing: .08em; text-transform: uppercase; }
-        #experience .space-y-8 { border-top-color: rgba(255,255,255,.55); }
-        #experience .space-y-8 > div { border-bottom-color: rgba(255,255,255,.16) !important; }
-        #experience .space-y-8 > div:hover { border-bottom-color: var(--cyan) !important; }
-        #experience h3 > div { border-color: rgba(255,255,255,.25); color: var(--cyan) !important; }
-        #experience h4 + p { color: var(--cyan) !important; }
-        #experience [class*="bg-gray-100"] { color: rgba(255,255,255,.65) !important; border-bottom-color: rgba(255,255,255,.22); }
-        #experience ul, #experience .text-gray-600, #experience .text-gray-500 { color: rgba(255,255,255,.68) !important; }
-        #experience li::marker { color: var(--cyan); }
-
-        @media (min-width: 768px) {
-            #experience .grid.md\:grid-cols-2::after {
-                content: "";
-                position: absolute;
-                top: 0;
-                bottom: 0;
-                left: 50%;
-                border-left: 1px dashed rgba(255,255,255,.11);
-                transform: translateX(-.5px);
-                pointer-events: none;
-            }
-        }
-
-        #projects .grid.sm\:grid-cols-2 { gap: 1.5rem !important; perspective: none; }
-        #projects .grid.sm\:grid-cols-2 > .group {
-            position: relative;
-            height: 22rem;
-            border: 1px solid rgba(255,255,255,.2);
-            background: #080a09 !important;
-            box-shadow: none !important;
-            transform: none !important;
-            overflow: hidden;
-            cursor: pointer;
-        }
-        #projects .grid.sm\:grid-cols-2 > .group:hover,
-        #projects .grid.sm\:grid-cols-2 > .group:focus-visible,
-        #projects .grid.sm\:grid-cols-2 > .group:focus-within {
-            border-color: rgba(159,196,202,.75) !important;
-            box-shadow: none !important;
-            transform: none !important;
-        }
-        #projects img {
-            position: relative;
-            display: block;
-            width: 100%;
-            height: 13rem !important;
-            object-fit: contain !important;
-            object-position: center !important;
-            background: #080a09;
-            transform: none !important;
-            transition: opacity 320ms var(--ease-editorial) !important;
-        }
-        #projects .p-6 {
-            position: relative !important;
-            z-index: 1;
-            display: flex;
-            flex-direction: column;
-            justify-content: flex-start;
-            height: 9rem;
-            padding: 1rem 1.2rem !important;
-            color: white;
-            background: #101312;
-            opacity: 1;
-            transform: translateY(0);
-        }
-        #projects .p-6 h3 { color: white !important; font-size: 1.2rem !important; line-height: 1.1; }
-        #projects .p-6 p { color: rgba(255,255,255,.72) !important; font-size: .78rem; line-height: 1.35; margin-bottom: .45rem !important; }
-        #projects .p-6 .flex { margin-top: .3rem; }
-        #projects .p-6 [class*="rounded-full"] { color: var(--cyan) !important; border-color: rgba(159,196,202,.45); }
-        #projects .absolute.inset-0,
-        #projects .group:hover .absolute.inset-0,
-        #projects .group:focus-within .absolute.inset-0 {
-            z-index: 3;
-            background: rgba(12,15,14,.985) !important;
-            color: var(--off-white) !important;
-            opacity: 0 !important;
-            pointer-events: none !important;
-            transform: translateY(7px);
-            transition: opacity 300ms var(--ease-editorial), transform 300ms var(--ease-editorial) !important;
-        }
-        /* Explicit positioning: project cards are rendered after Tailwind scans the page,
-           so the detail layer must not rely on runtime-generated absolute/inset utilities. */
-        #projects .grid.sm\:grid-cols-2 > .group > .project-detail {
-            position: absolute !important;
-            inset: 0 !important;
-            width: 100%;
-            height: 100%;
-            max-height: 100%;
-            box-sizing: border-box;
-            overflow-x: hidden !important;
-            overflow-y: auto !important;
-            overscroll-behavior: contain;
-            scrollbar-gutter: stable;
-        }
-        #projects .group:hover .absolute.inset-0,
-        #projects .group:focus-visible .absolute.inset-0,
-        #projects .group:focus-within .absolute.inset-0,
-        #projects .group.is-detail-preview .project-detail {
-            opacity: 1 !important;
-            pointer-events: auto !important;
-            transform: translateY(0);
-        }
-        #projects .group.is-detail-open .absolute.inset-0 {
-            opacity: 1 !important;
-            pointer-events: auto !important;
-            transform: translateY(0);
-        }
-        #projects .absolute.inset-0 h3 { color: var(--off-white) !important; }
-        #projects .absolute.inset-0 li, #projects .absolute.inset-0 p { color: rgba(255,255,255,.74) !important; }
-
-        #interests .grid { border-top-color: rgba(255,255,255,.55); }
-        #interests .grid > div { border-bottom-color: rgba(255,255,255,.16); color: var(--off-white); }
-        #interests .grid > div:hover { background: rgba(255,255,255,.045) !important; }
-        #interests .grid > div:first-child {
-            min-height: 19rem;
-            background: linear-gradient(rgba(7,9,9,.2),rgba(7,9,9,.68)), var(--photography-placeholder-image) center / contain no-repeat, #090b0a !important;
-            border-right-color: rgba(255,255,255,.28);
-        }
-        #interests .grid > div:first-child h3,
-        #interests .grid > div:first-child p { color: white !important; }
-        #interests .grid > div:first-child > a { color: white !important; }
-        #interests .grid > div:not(:first-child) h3 { color: var(--off-white) !important; }
-        #interests .grid > div:not(:first-child) p { color: rgba(255,255,255,.6) !important; }
-
-        #interests .interest-grid {
-            display: grid;
-            grid-template-columns: repeat(12, minmax(0, 1fr));
-            border-top: 1px solid rgba(255,255,255,.55);
-        }
-        #interests .interest-item {
-            position: relative;
-            min-width: 0;
-            overflow: hidden;
-            border-right: 1px solid rgba(255,255,255,.16);
-            border-bottom: 1px solid rgba(255,255,255,.16);
-            background: #0b0e0d;
-            color: var(--off-white);
-        }
-        #interests .interest-feature { min-height: clamp(25rem, 36vw, 34rem); }
-        #interests .interest-photography { grid-column: span 7; }
-        #interests .interest-cooking { grid-column: span 5; display: flex; flex-direction: column; justify-content: space-between; padding: clamp(1.5rem,3vw,2.5rem); background: #111514; }
-        #interests .cooking-count { margin: .7rem 0 0; color: var(--cyan) !important; font-family: var(--sans); font-size: clamp(.82rem,1.25vw,1rem) !important; font-weight: 500; line-height: 1.2; letter-spacing: .13em; text-transform: uppercase; }
-        #interests .cooking-index { display: grid; gap: .55rem; margin: 2rem 0; padding: 0; list-style: none; color: rgba(255,255,255,.64); font-size: .75rem; }
-        #interests .cooking-index li { padding-bottom: .55rem; border-bottom: 1px solid rgba(255,255,255,.12); }
-        #interests .interest-detail-link { display: inline-flex; align-items: center; gap: .6rem; width: fit-content; margin-top: 1rem; color: var(--cyan); font-size: .7rem; letter-spacing: .13em; text-transform: uppercase; }
-        #interests .interest-detail-link:hover { color: white; }
-        #interests .photography-media { position: absolute; inset: 0; background: #080a09; }
-        #interests .photography-frame {
-            position: absolute;
-            inset: 0;
-            width: 100%;
-            height: 100%;
-            object-fit: contain;
-            object-position: center;
-            opacity: 0;
-            transform: scale(1);
-            transition: opacity 220ms ease, transform 850ms var(--ease-editorial) !important;
-        }
-        #interests .photography-frame.is-active { opacity: 1; }
-        #interests .interest-photography:hover .photography-frame.is-active { transform: scale(1.008); }
-        #interests .photography-control {
-            position: absolute;
-            z-index: 5;
-            top: 50%;
-            display: grid;
-            width: 2.6rem;
-            height: 2.6rem;
-            place-items: center;
-            border: 1px solid rgba(255,255,255,.34);
-            background: rgba(5,8,8,.32);
-            color: rgba(255,255,255,.9);
-            font-family: var(--sans);
-            font-size: 1.65rem;
-            line-height: 1;
-            opacity: 0;
-            pointer-events: none;
-            transform: translateY(-50%);
-            transition: opacity 220ms ease-out, background-color 220ms ease-out, border-color 220ms ease-out !important;
-        }
-        #interests .photography-control--previous { left: 1rem; }
-        #interests .photography-control--next { right: 1rem; }
-        #interests .interest-photography:hover .photography-control {
-            opacity: .72;
-            pointer-events: auto;
-        }
-        #interests .interest-photography:focus-within .photography-control {
-            opacity: .72;
-            pointer-events: auto;
-        }
-        #interests .interest-photography .photography-control:hover {
-            opacity: .96;
-            border-color: rgba(255,255,255,.68);
-            background: rgba(5,8,8,.56);
-        }
-        #interests .interest-caption {
-            position: absolute;
-            z-index: 2;
-            left: 0;
-            right: 0;
-            bottom: 0;
-            padding: 5rem 1.5rem 1.35rem;
-            background: linear-gradient(to top, rgba(6,8,8,.92), transparent);
-            pointer-events: none;
-        }
-        #interests .interest-caption .interest-detail-link { pointer-events: auto; }
-        #interests .interest-label {
-            display: block;
-            margin-bottom: .65rem;
-            color: var(--cyan);
-            font-family: var(--sans);
-            font-size: var(--cyan-label-size-en);
-            line-height: var(--cyan-label-line-height);
-            font-weight: 500;
-            letter-spacing: .18em;
-            text-transform: uppercase;
-        }
-        #interests .interest-item h3 { margin: 0 0 .35rem !important; color: var(--off-white) !important; font-size: clamp(1.7rem, 3vw, 2.8rem); }
-        #interests .interest-item p { color: rgba(255,255,255,.68) !important; font-size: .86rem; }
-        #interests .interest-arrow { position: absolute; z-index: 3; top: 1.25rem; right: 1.25rem; color: var(--cyan); font-size: 1.1rem; }
-        #interests .interest-secondary { grid-column: span 4; min-height: 16rem; }
-        #interests .interest-skiing { display: flex; flex-direction: column; justify-content: flex-end; padding: 1.5rem; }
-        #interests .interest-skiing::before { content: ""; position: absolute; left: 0; top: 0; width: 3rem; height: 1px; background: var(--cyan); pointer-events: none; transition: width 320ms var(--ease-editorial); }
-        #interests .interest-skiing:hover::before { width: 6rem; }
-        #interests .interest-tennis .interest-media { position: absolute; inset: 0; background: #080a09; }
-        #interests .interest-tennis .interest-media img,
-        #interests .interest-tennis .interest-media video { width: 100%; height: 100%; object-fit: contain; object-position: center; }
-        #interests .interest-supporting { padding: 1.4rem; transition: transform 320ms var(--ease-editorial), background 320ms var(--ease-editorial) !important; }
-        #interests .interest-supporting:hover { background: #121615; transform: translateY(-2px); }
-        #interests .interest-supporting h3 { font-size: clamp(1.45rem, 2vw, 2rem); }
-
-        #contact .grid.grid-cols-1.md\:grid-cols-3 { border-top-color: rgba(255,255,255,.55); }
-        #contact .md\:col-span-2, #contact .md\:col-span-1 { background: transparent !important; }
-        #contact .w-12 { display: none; }
-        #contact .flex.items-start { border-bottom: 1px solid rgba(255,255,255,.14); padding-bottom: 1.25rem; }
-        #contact a, #contact p, #contact .text-gray-600 { color: rgba(255,255,255,.68) !important; }
-        #contact a:hover { color: var(--cyan) !important; }
-        #contact .flex.flex-col a { color: var(--off-white) !important; border-bottom-color: rgba(255,255,255,.16); }
-
-        @media (max-width: 767px) {
-            #home .hero-main { grid-template-columns: 1fr; gap: 2rem; }
-            #home .hero-about { max-width: 100%; padding-left: 1rem; font-size: .94rem; line-height: 1.5; }
-            #home .hero-index { margin-top: 2.5rem; }
-            #experience .grid.md\:grid-cols-2 { grid-template-columns: 1fr; }
-            #projects .grid.sm\:grid-cols-2 > .group { height: auto; min-height: 22rem; }
-            #projects img { height: 13rem !important; }
-            #interests .grid > div:first-child { min-height: 16rem; }
-            #interests .interest-grid { grid-template-columns: 1fr; }
-            #interests .interest-feature,
-            #interests .interest-secondary,
-            #interests .interest-supporting { grid-column: 1; }
-            #interests .interest-feature { min-height: 26rem; }
-            #interests .interest-cooking { min-height: 24rem; }
-            #interests .interest-secondary { min-height: 14rem; }
-            #interests .interest-supporting { min-height: 10rem; }
-            #interests .photography-control { width: 44px; height: 44px; opacity: .68; pointer-events: auto; }
-        }
-
-        @media (hover: none), (pointer: coarse) {
-            #interests .photography-control { width: 44px; height: 44px; opacity: .68; pointer-events: auto; }
-            #interests .interest-photography:hover .photography-frame.is-active { transform: none; }
-            #projects .grid.sm\:grid-cols-2 > .group { height: auto; }
-            #projects .absolute.inset-0,
-            #projects .group:hover .absolute.inset-0,
-            #projects .group:focus-within .absolute.inset-0 {
-                position: relative !important;
-                inset: auto !important;
-                opacity: 1 !important;
-                pointer-events: auto !important;
-                transform: none;
-                border-top: 1px solid rgba(255,255,255,.14);
-            }
-            #projects .grid.sm\:grid-cols-2 > .group > .project-detail {
-                position: relative !important;
-                inset: auto !important;
-                width: 100%;
-                height: auto;
-                max-height: none;
-                overflow: visible !important;
-            }
-        }
-
-        @media (max-width: 767px) {
-            #projects .absolute.inset-0,
-            #projects .group:hover .absolute.inset-0,
-            #projects .group:focus-within .absolute.inset-0 {
-                position: relative !important;
-                inset: auto !important;
-                opacity: 1 !important;
-                pointer-events: auto !important;
-                transform: none;
-                border-top: 1px solid rgba(255,255,255,.14);
-            }
-            #projects .grid.sm\:grid-cols-2 > .group > .project-detail {
-                position: relative !important;
-                inset: auto !important;
-                width: 100%;
-                height: auto;
-                max-height: none;
-                overflow: visible !important;
-            }
-        }
-
-        @media (hover: hover) and (pointer: fine) {
-            #projects .group.is-detail-suppressed:hover .project-detail,
-            #projects .group.is-detail-suppressed:focus-visible .project-detail,
-            #projects .group.is-detail-suppressed:focus-within .project-detail {
-                opacity: 0 !important;
-                transform: translateY(7px);
-            }
-        }
-    </style>
 
 </head>
 <body class="font-inter text-dark bg-light antialiased">
     <!-- Header & Navigation -->
-    <header class="fixed w-full bg-white/90 backdrop-blur-md shadow-sm z-50 transition-all duration-300" id="navbar">
-        <div class="container mx-auto px-4 sm:px-6 lg:px-8">
-            <div class="flex justify-between items-center h-16">
-                <a href="#home" class="flex items-center space-x-2">
-                    <span class="text-primary font-bold text-xl">Henry Wang</span>
-                </a>
-                
-                <!-- Desktop Navigation -->
-                <nav class="hidden md:flex space-x-4 lg:space-x-8 items-center">
-                    <a href="#home" class="text-dark hover:text-primary transition-colors duration-200 font-medium">
-                        <span class="en">Home</span>
-                        <span class="zh hidden">主页</span>
-                    </a>
-                    <a href="#experience" class="text-dark hover:text-primary transition-colors duration-200 font-medium">
-                        <span class="en">Work</span>
-                        <span class="zh hidden">履历</span>
-                    </a>
-                    <a href="#interests" class="text-dark hover:text-primary transition-colors duration-200 font-medium">
-                        <span class="en">Interests</span>
-                        <span class="zh hidden">兴趣</span>
-                    </a>
-                    <a href="#contact" class="text-dark hover:text-primary transition-colors duration-200 font-medium">
-                        <span class="en">Contact</span>
-                        <span class="zh hidden">联系</span>
-                    </a>
-                    
-                    <!-- Language Switcher -->
-                    <div class="flex items-center space-x-2">
-                        <button id="lang-en" class="px-2 py-1 rounded-md bg-primary text-white text-sm font-medium">EN</button>
-                        <button id="lang-zh" class="px-2 py-1 rounded-md text-dark text-sm font-medium hover:bg-gray-100 transition-colors duration-200">中文</button>
-                    </div>
-                </nav>
-                
-                <!-- Mobile Navigation Toggle -->
-                <button id="mobile-menu-button" class="md:hidden text-dark hover:text-primary focus:outline-none">
-                    <i class="fa-solid fa-bars text-xl"></i>
-                </button>
+    <header id="navbar">
+        <div class="container nav-row">
+            <a href="#home" class="brand">Henry Wang</a>
+            <nav class="nav-links" aria-label="Primary">
+                <span class="nav-indicator" aria-hidden="true"></span>
+                <a href="#cv" data-section="cv"><span class="en">CV</span><span class="zh hidden">简历</span></a>
+                <a href="#projects" data-section="projects"><span class="en">Projects</span><span class="zh hidden">项目</span></a>
+                <a href="#interests" data-section="interests"><span class="en">Interests</span><span class="zh hidden">兴趣</span></a>
+                <a href="#contact" data-section="contact"><span class="en">Contact</span><span class="zh hidden">联系</span></a>
+            </nav>
+            <div class="lang-toggle" role="group" aria-label="Language">
+                <button id="lang-en" type="button" class="is-active" aria-pressed="true">EN</button>
+                <button id="lang-zh" type="button" aria-pressed="false">中文</button>
             </div>
+            <button id="mobile-menu-button" type="button" aria-label="Open menu" aria-expanded="false" aria-controls="mobile-menu"><span></span></button>
         </div>
-        
-        <!-- Mobile Navigation Menu -->
-        <div id="mobile-menu" class="hidden md:hidden bg-white shadow-lg absolute w-full">
-            <div class="px-4 py-2 space-y-1">
-                <a href="#home" class="block px-3 py-2 rounded-md text-base font-medium text-dark hover:bg-primary/10 hover:text-primary transition-colors duration-200">
-                    <span class="en">Home</span>
-                    <span class="zh hidden">主页</span>
-                </a>
-                <a href="#experience" class="block px-3 py-2 rounded-md text-base font-medium text-dark hover:bg-primary/10 hover:text-primary transition-colors duration-200">
-                    <span class="en">Work</span>
-                    <span class="zh hidden">履历</span>
-                </a>
-                <a href="#interests" class="block px-3 py-2 rounded-md text-base font-medium text-dark hover:bg-primary/10 hover:text-primary transition-colors duration-200">
-                    <span class="en">Interests</span>
-                    <span class="zh hidden">兴趣</span>
-                </a>
-                <a href="#contact" class="block px-3 py-2 rounded-md text-base font-medium text-dark hover:bg-primary/10 hover:text-primary transition-colors duration-200">
-                    <span class="en">Contact</span>
-                    <span class="zh hidden">联系</span>
-                </a>
-                
-                <div class="flex space-x-2 mt-3">
-                    <button id="lang-en-mobile" class="flex-1 px-2 py-1 rounded-md bg-primary text-white text-sm font-medium">EN</button>
-                    <button id="lang-zh-mobile" class="flex-1 px-2 py-1 rounded-md text-dark text-sm font-medium hover:bg-gray-100 transition-colors duration-200">中文</button>
+        <div class="scroll-progress" aria-hidden="true"></div>
+        <div id="mobile-menu" class="hidden">
+            <div class="container mobile-menu-inner">
+                <a href="#cv" data-section="cv"><span class="en">CV</span><span class="zh hidden">简历</span></a>
+                <a href="#projects" data-section="projects"><span class="en">Projects</span><span class="zh hidden">项目</span></a>
+                <a href="#interests" data-section="interests"><span class="en">Interests</span><span class="zh hidden">兴趣</span></a>
+                <a href="#contact" data-section="contact"><span class="en">Contact</span><span class="zh hidden">联系</span></a>
+                <div class="lang-toggle" role="group" aria-label="Language">
+                    <button id="lang-en-mobile" type="button" class="is-active" aria-pressed="true">EN</button>
+                    <button id="lang-zh-mobile" type="button" aria-pressed="false">中文</button>
                 </div>
             </div>
         </div>
@@ -883,23 +116,20 @@
                 </div>
 
                 <nav class="hero-index" aria-label="Selected portfolio paths">
-                    <a href="#experience">
-                        <span class="hero-index-label">01 · <span class="en">Work</span><span class="zh hidden">履历</span></span>
-                        <span class="hero-index-title"><span class="en">Work</span><span class="zh hidden">履历</span></span>
-                        <span class="hero-index-description"><span class="en">Experience, education &amp; research</span><span class="zh hidden">经历、教育与研究</span></span>
-                        <span class="hero-index-arrow">→</span>
+                    <a href="#cv">
+                        <span class="hero-index-title"><span class="en">CV</span><span class="zh hidden">简历</span></span>
+                        <span class="hero-index-description"><span class="en">Experience &amp; education</span><span class="zh hidden">经历与教育</span></span>
+                        <span class="hero-index-arrow" aria-hidden="true">→</span>
+                    </a>
+                    <a href="#projects">
+                        <span class="hero-index-title"><span class="en">Projects</span><span class="zh hidden">项目</span></span>
+                        <span class="hero-index-description"><span class="en">Research, investment ideas &amp; signals</span><span class="zh hidden">研究、投资想法与信号</span></span>
+                        <span class="hero-index-arrow" aria-hidden="true">→</span>
                     </a>
                     <a href="#interests">
-                        <span class="hero-index-label">02 · <span class="en">Interests</span><span class="zh hidden">兴趣</span></span>
                         <span class="hero-index-title"><span class="en">Interests</span><span class="zh hidden">兴趣</span></span>
                         <span class="hero-index-description"><span class="en">Photography, cooking &amp; life beyond work</span><span class="zh hidden">摄影、烹饪与工作之外</span></span>
-                        <span class="hero-index-arrow">→</span>
-                    </a>
-                    <a href="#contact">
-                        <span class="hero-index-label">03 · <span class="en">Contact</span><span class="zh hidden">联系</span></span>
-                        <span class="hero-index-title"><span class="en">Contact</span><span class="zh hidden">联系</span></span>
-                        <span class="hero-index-description"><span class="en">Connect with me</span><span class="zh hidden">与我联系</span></span>
-                        <span class="hero-index-arrow">→</span>
+                        <span class="hero-index-arrow" aria-hidden="true">→</span>
                     </a>
                 </nav>
             </div>
@@ -1011,342 +241,134 @@
             </div>
         </template>
 
-        <!-- Experience & Education Section -->
-        <section id="experience" class="py-16 md:py-24 bg-gray-50">
-            <div class="container mx-auto px-4 sm:px-6 lg:px-8">
-                <div class="text-center mb-16">
-                    <h2 class="text-[clamp(1.75rem,3vw,2.5rem)] font-bold text-dark mb-4">
-                        <span class="en">Experience & Education</span>
-                        <span class="zh hidden">经历与教育</span>
-                    </h2>
-                    <div class="w-20 h-1 bg-primary mx-auto rounded-full"></div>
-                </div>
-                
-                <div class="grid md:grid-cols-2 gap-12">
-                    <!-- Work Experience -->
-                    <div>
-                        <h3 class="text-xl font-bold text-dark mb-6 flex items-center">
-                            <div class="w-10 h-10 bg-primary/10 rounded-full flex items-center justify-center text-primary mr-3">
-                                <i class="fa-solid fa-briefcase"></i>
-                            </div>
-                            <span class="en">Work Experience</span>
-                            <span class="zh hidden">工作经历</span>
-                        </h3>
-                        
-                        <div class="space-y-8">
-                            <!-- Bank of America -->
-                            <div class="bg-white p-6 rounded-xl shadow-sm hover:shadow-md transition-shadow duration-300 border-l-4 border-primary">
-                                <div class="flex justify-between items-start mb-4">
-                                    <div>
-                                        <h4 class="font-bold text-dark text-lg">
-                                            <span class="en">Sales &amp; Trading Summer Associate, Municipal &amp; Mortgage Products</span>
-                                            <span class="zh hidden">销售与交易暑期助理，市政债券与抵押贷款产品</span>
-                                        </h4>
-                                        <p class="en text-primary font-medium">Bank of America, New York, New York</p>
-                                        <p class="zh hidden text-primary font-medium">美国银行，纽约州纽约市</p>
-                                    </div>
-                                    <span class="text-sm text-gray-500 bg-gray-100 px-3 py-1 rounded-full">
-                                        <span class="en">Jun 2026 – Aug 2026</span>
-                                        <span class="zh hidden">2026年6月 – 2026年8月</span>
-                                    </span>
-                                </div>
-
-                                <ul class="list-disc pl-5 text-gray-600 space-y-2">
-                                    <li>
-                                        <span class="en">
-                                            Built a municipal-bond liquidity scoring algorithm integrating pricing, bond characteristics, trading dynamics, and event effects across 5 machine-learning and survival models into a unified market liquidity measure
-                                        </span>
-                                        <span class="zh hidden">
-                                            构建市政债券流动性评分算法，整合定价、债券特征、交易动态与事件效应，并将5种机器学习及生存分析模型汇总为统一的市场流动性指标
-                                        </span>
-                                    </li>
-
-                                    <li>
-                                        <span class="en">
-                                            Developed 3 TBA dollar-roll trading signals measuring cross-coupon liquidity exposure, relative-value dislocations, and mean-reversion timing, using yield and cheapest-to-deliver divergences to identify technical trading opportunities
-                                        </span>
-                                        <span class="zh hidden">
-                                            开发3个TBA dollar roll（美元滚动交易）信号，衡量跨票息流动性敞口、相对价值错位与均值回归时机，并利用收益率及最便宜可交割券的偏离识别技术性交易机会
-                                        </span>
-                                    </li>
-
-                                    <li>
-                                        <span class="en">
-                                            Analyzed SBA 504 first-lien credit risk and relative value, benchmarking historical second-lien defaults and stressed mortgage severities, reconstructing capital-structure loss exposure, and comparing spreads with similar-risk CMBS
-                                        </span>
-                                        <span class="zh hidden">
-                                            分析SBA 504第一顺位贷款的信用风险与相对价值，以历史第二顺位贷款违约情况及压力情景下的抵押贷款损失严重程度为基准，重构资本结构损失敞口，并与风险相近的CMBS利差进行比较
-                                        </span>
-                                    </li>
-                                </ul>
-                            </div>
-
-                            <!-- China Foreign Exchange Trade System -->
-                            <!-- CFETS -->
-                            <div class="bg-white p-6 rounded-xl shadow-sm hover:shadow-md transition-shadow duration-300 border-l-4 border-primary">
-                                <div class="flex justify-between items-start mb-4">
-                                    <div>
-                                        <h4 class="font-bold text-dark text-lg">
-                                            <span class="en">FICC Intern</span>
-                                            <span class="zh hidden">市场二部实习生</span>
-                                        </h4>
-                                        <p class="en text-primary font-medium">CFETS, Shanghai</p>
-                                        <p class="zh hidden text-primary font-medium">中国外汇交易中心（CFETS），上海</p>
-                                    </div>
-                                    <span class="text-sm text-gray-500 bg-gray-100 px-3 py-1 rounded-full">
-                                        <span class="en">Jul 2025 – Sep 2025</span>
-                                        <span class="zh hidden">2025年7月 – 2025年9月</span>
-                                    </span>
-                                </div>
-
-                                <ul class="list-disc pl-5 text-gray-600 space-y-2">
-                                    <li>
-                                        <span class="en">
-                                            Analyzed issuance and pricing of Chinese government and policy bank bonds; assessed implicit debt and yield dynamics
-                                        </span>
-                                        <span class="zh hidden">
-                                            分析国债与政策性金融债发行及定价，评估隐性债务与收益率变化
-                                        </span>
-                                    </li>
-
-                                    <li>
-                                        <span class="en">
-                                            Evaluated project defaults, debt restructurings, and fiscal policy to support credit risk and regulatory analysis
-                                        </span>
-                                        <span class="zh hidden">
-                                            研究项目违约、债务重组与财政政策，支持信用风险与监管分析
-                                        </span>
-                                    </li>
-
-                                    <li>
-                                        <span class="en">
-                                            Applied PCA to decompose macro shocks on treasury yields into short-term volatility and long-term factors
-                                        </span>
-                                        <span class="zh hidden">
-                                            运用PCA分解宏观冲击对国债收益率的短期波动与长期因素
-                                        </span>
-                                    </li>
-                                </ul>
-                            </div>
-
-
-                            
-                            <!-- Invesco -->
-                            <div class="bg-white p-6 rounded-xl shadow-sm hover:shadow-md transition-shadow duration-300 border-l-4 border-primary">
-                                <div class="flex justify-between items-start mb-4">
-                                    <div>
-                                        <h4 class="font-bold text-dark text-lg">
-                                            <span class="en">Fixed Income Intern</span>
-                                            <span class="zh hidden">固定收益实习生</span>
-                                        </h4>
-                                        <p class="en text-primary font-medium">Invesco, Hong Kong</p>
-                                        <p class="zh hidden text-primary font-medium">景顺亚太，香港</p>
-                                    </div>
-                                    <span class="text-sm text-gray-500 bg-gray-100 px-3 py-1 rounded-full">
-                                        <span class="en">June 2024 - Dec 2024</span>
-                                        <span class="zh hidden">2024年6月 - 2024年12月</span>
-                                    </span>
-                                </div>
-                                <ul class="list-disc pl-5 text-gray-600 space-y-2">
-                                    <li>
-                                        <span class="en">Developed investment pitches for 6 open-end funds with regional projects like Make in India</span>
-                                        <span class="zh hidden">为6支开放式基金制定投资方案，整合区域项目（如"印度制造"）</span>
-                                    </li>
-                                    <li>
-                                        <span class="en">Compiled credit opinions using Decision Tree models and Python B Quant analysis</span>
-                                        <span class="zh hidden">运用决策树模型生成信贷意见，通过Python B Quant分析财务报告</span>
-                                    </li>
-                                    <li>
-                                        <span class="en">Engineered NLP model to compute market sentiment from Federal Reserve speeches</span>
-                                        <span class="zh hidden">构建自然语言处理模型计算美联储讲话的市场情绪评分</span>
-                                    </li>
-                                    <li>
-                                        <span class="en">Identified US-China geopolitical risks and investment opportunities in Mexico/India</span>
-                                        <span class="zh hidden">分析中美地缘政治风险及墨西哥/印度投资机遇</span>
-                                    </li>
-                                </ul>
-                            </div>
-                            
-                            <!-- CITIC Bank -->
-                            <div class="bg-white p-6 rounded-xl shadow-sm hover:shadow-md transition-shadow duration-300 border-l-4 border-primary">
-                                <div class="flex justify-between items-start mb-4">
-                                    <div>
-                                        <h4 class="font-bold text-dark text-lg">
-                                            <span class="en">Research Intern</span>
-                                            <span class="zh hidden">研究实习生</span>
-                                        </h4>
-                                        <p class="en text-primary font-medium">China CITIC Bank International, Alhambra</p>
-                                        <p class="zh hidden text-primary font-medium">中信国际，洛杉矶县</p>
-                                    </div>
-                                    <span class="text-sm text-gray-500 bg-gray-100 px-3 py-1 rounded-full">
-                                        <span class="en">Aug 2023 - Dec 2023</span>
-                                        <span class="zh hidden">2023年8月 - 2023年12月</span>
-                                    </span>
-                                </div>
-                                <ul class="list-disc pl-5 text-gray-600 space-y-2">
-                                    <li>
-                                        <span class="en">Published research on China FOREX and US Commercial Real Estate loan impacts</span>
-                                        <span class="zh hidden">发表中国外汇及美国商业房地产贷款政策影响研究</span>
-                                    </li>
-                                    <li>
-                                        <span class="en">Analyzed 6 successful real estate restructurings during Financial Crisis/COVID</span>
-                                        <span class="zh hidden">分析6例金融危机/疫情期间成功房地产重组案例</span>
-                                    </li>
-                                    <li>
-                                        <span class="en">Compared capital structures of outperforming vs underperforming companies</span>
-                                        <span class="zh hidden">对比表现优异企业与表现不佳企业的资本结构</span>
-                                    </li>
-                                </ul>
-                            </div>
-                            
-                            <!-- CLSA -->
-                            <div class="bg-white p-6 rounded-xl shadow-sm hover:shadow-md transition-shadow duration-300 border-l-4 border-primary">
-                                <div class="flex justify-between items-start mb-4">
-                                    <div>
-                                        <h4 class="font-bold text-dark text-lg">
-                                            <span class="en">Finance Intern</span>
-                                            <span class="zh hidden">金融实习生</span>
-                                        </h4>
-                                        <p class="en text-primary font-medium">CLSA, Hong Kong</p>
-                                         <p class="zh hidden text-primary font-medium">中信里昂证券，香港</p>
-                                    </div>
-                                    <span class="text-sm text-gray-500 bg-gray-100 px-3 py-1 rounded-full">
-                                        <span class="en">June 2023 - Aug 2023</span>
-                                        <span class="zh hidden">2023年6月 - 2023年8月</span>
-                                    </span>
-                                </div>
-                                <ul class="list-disc pl-5 text-gray-600 space-y-2">
-                                    <li>
-                                        <span class="en">Optimized data systems using Alteryx/UiPath and coordinated 6 cross-department groups</span>
-                                        <span class="zh hidden">使用Alteryx/UiPath优化数据系统，协调6个跨部门小组</span>
-                                    </li>
-                                    <li>
-                                        <span class="en">Automated quarterly reports with Python web scraping from HKEX</span>
-                                        <span class="zh hidden">通过Python爬取港交所数据自动化生成季度报告</span>
-                                    </li>
-                                    <li>
-                                        <span class="en">Researched Consumer Behavior theory in social media applications</span>
-                                        <span class="zh hidden">研究消费者行为理论在社交媒体中的应用</span>
-                                    </li>
-                                </ul>
-                            </div>
+        <!-- CV: resume layout -->
+        <section id="cv" class="section">
+            <div class="container">
+                <header class="section-head">
+                    <h2><span class="en">CV</span><span class="zh hidden">简历</span></h2>
+                    <a class="pill-button en" href="pdf/Resume.pdf" target="_blank" rel="noopener">Download PDF <span aria-hidden="true">↓</span></a>
+                    <a class="pill-button zh hidden" href="pdf/王乐桓中文简历.pdf" target="_blank" rel="noopener">下载 PDF <span aria-hidden="true">↓</span></a>
+                </header>
+                <div class="cv-sheet">
+                    <section class="cv-group" aria-labelledby="cv-education">
+                        <h3 id="cv-education"><span class="en">Education</span><span class="zh hidden">教育背景</span></h3>
+                    <article class="cv-entry">
+                        <div class="cv-entry-head">
+                            <h4 class="cv-org"><span class="en">UChicago Booth School of Business</span><span class="zh hidden">芝加哥大学布斯商学院</span></h4>
+                            <span class="cv-loc"><span class="en">Chicago</span><span class="zh hidden">芝加哥</span></span>
+                            <p class="cv-role"><span class="en">Master in Finance</span><span class="zh hidden">金融学硕士</span></p>
+                            <span class="cv-date"><span class="en">Aug 2025 - Dec 2026 (Expected)</span><span class="zh hidden">2025年8月 - 2026年12月（预计）</span></span>
                         </div>
-                    </div>
-                    
-                    <!-- Education -->
-                    <div>
-                        <h3 class="text-xl font-bold text-dark mb-6 flex items-center">
-                            <div class="w-10 h-10 bg-primary/10 rounded-full flex items-center justify-center text-primary mr-3">
-                                <i class="fa-solid fa-graduation-cap"></i>
-                            </div>
-                            <span class="en">Education</span>
-                            <span class="zh hidden">教育背景</span>
-                        </h3>
-                        
-                        <div class="space-y-8">
-                            <!-- Chicago Booth -->
-                            <div class="bg-white p-6 rounded-xl shadow-sm hover:shadow-md transition-shadow duration-300 border-l-4 border-secondary">
-                                <div class="flex justify-between items-start mb-4">
-                                    <div>
-                                        <h4 class="font-bold text-dark text-lg">
-                                            <span class="en">Master in Finance</span>
-                                            <span class="zh hidden">金融学硕士</span>
-                                        </h4>
-                                        <p class="en text-secondary font-medium">UChicago Booth School of Business</p>
-                                        <p class="zh hidden text-primary font-medium">芝加哥大学布斯商学院</p>
-                                        <p class="education-location en">Chicago</p>
-                                        <p class="education-location zh hidden">芝加哥</p>
-                                    </div>
-                                    <span class="text-sm text-gray-500 bg-gray-100 px-3 py-1 rounded-full whitespace-nowrap">
-                                        <span class="en">Aug 2025 - Dec 2026 (Expected)</span>
-                                        <span class="zh hidden">2025年8月 - 2026年12月（预计）</span>
-                                    </span>
-                                </div>
-                                <ul class="list-disc pl-5 text-gray-600 space-y-2">
-                                    <li>
-                                        <span class="en">GPA: 3.7/4.0</span>
-                                        <span class="zh hidden">GPA: 3.7/4.0</span>
-                                    </li>
-                                    <li>
-                                        <span class="en">Relevant coursework: Derivative pricing, Advanced Investment, Accounting, Corporate Finance, Quantitative Portfolio Management</span>
-                                        <span class="zh hidden">相关课程：衍生品定价，进阶投资，会计，公司金融，量化资产管理</span>
-                                    </li>
-                                </ul>
-                            </div>
-                            
-                            <!-- USC -->
-                            <div class="bg-white p-6 rounded-xl shadow-sm hover:shadow-md transition-shadow duration-300 border-l-4 border-secondary">
-                                <div class="flex justify-between items-start mb-4">
-                                    <div>
-                                        <h4 class="font-bold text-dark text-lg">
-                                            <span class="en">BA in Economics & Data Science</span>
-                                            <span class="zh hidden">经济学与数据科学学士</span>
-                                        </h4>
-                                        <p class="en text-secondary font-medium">University of Southern California Dornsife</p>
-                                        <p class="zh hidden text-primary font-medium">南加州大学</p>
-                                        <p class="education-location en">Los Angeles</p>
-                                        <p class="education-location zh hidden">洛杉矶</p>
-                                    </div>
-                                    <span class="text-sm text-gray-500 bg-gray-100 px-3 py-1 rounded-full">
-                                        <span class="en">Aug 2021 - May 2025</span>
-                                        <span class="zh hidden">2021年8月 - 2025年5月</span>
-                                    </span>
-                                </div>
-                                <ul class="list-disc pl-5 text-gray-600 space-y-2">
-                                    <li>
-                                        <span class="en">GPA: 3.91/4.0 | Dean's List 2021-2025 | Minor in Business Finance</span>
-                                        <span class="zh hidden">GPA: 3.91/4.0 | 2021-2025院长荣誉名单 | 商科金融辅修</span>
-                                    </li>
-                                    <li>
-                                        <span class="en">Relevant coursework: Machine Learning, Econometrics, Financial Accounting, Data Visualization</span>
-                                        <span class="zh hidden">相关课程：机器学习、计量经济学、财务会计、数据可视化</span>
-                                    </li>
-                                </ul>
-                            </div>
-                            
-                            <!-- RDFZ ICC -->
-                            <div class="bg-white p-6 rounded-xl shadow-sm hover:shadow-md transition-shadow duration-300 border-l-4 border-secondary">
-                                <div class="flex justify-between items-start mb-4">
-                                    <div>
-                                        <h4 class="font-bold text-dark text-lg">
-                                            <span class="en">RDFZ ICC</span>
-                                            <span class="zh hidden">人大附中</span>
-                                        </h4>
-                                        <p class="en text-secondary font-medium">A Level Curriculum</p>
-                                        <p class="zh hidden text-primary font-medium">A Level 课程体系</p>
-                                    </div>
-                                    <span class="text-sm text-gray-500 bg-gray-100 px-3 py-1 rounded-full">
-                                        <span class="en">Sep 2018 - June 2021</span>
-                                        <span class="zh hidden">2018年9月 - 2021年6月</span>
-                                    </span>
-                                </div>
-                                <ul class="list-disc pl-5 text-gray-600 space-y-2">
-                                    <li>
-                                        <span class="en">Graded A* in AL Further Mathematics, Mathematics, Economics and Physics</span>
-                                        <span class="zh hidden">在进阶数学、数学、经济和物理选考拿到A*成绩</span>
-                                    </li>
-                                </ul>
-                            </div>
+                        <ul class="cv-points">
+                            <li><span class="en">GPA: 3.7/4.0</span><span class="zh hidden">GPA: 3.7/4.0</span></li>
+                            <li><span class="en">Relevant coursework: Derivative pricing, Advanced Investment, Accounting, Corporate Finance, Quantitative Portfolio Management</span><span class="zh hidden">相关课程：衍生品定价，进阶投资，会计，公司金融，量化资产管理</span></li>
+                        </ul>
+                    </article>
+                    <article class="cv-entry">
+                        <div class="cv-entry-head">
+                            <h4 class="cv-org"><span class="en">University of Southern California Dornsife</span><span class="zh hidden">南加州大学</span></h4>
+                            <span class="cv-loc"><span class="en">Los Angeles</span><span class="zh hidden">洛杉矶</span></span>
+                            <p class="cv-role"><span class="en">BA in Economics & Data Science</span><span class="zh hidden">经济学与数据科学学士</span></p>
+                            <span class="cv-date"><span class="en">Aug 2021 - May 2025</span><span class="zh hidden">2021年8月 - 2025年5月</span></span>
                         </div>
-                    </div>
+                        <ul class="cv-points">
+                            <li><span class="en">GPA: 3.91/4.0 | Dean's List 2021-2025 | Minor in Business Finance</span><span class="zh hidden">GPA: 3.91/4.0 | 2021-2025院长荣誉名单 | 商科金融辅修</span></li>
+                            <li><span class="en">Relevant coursework: Machine Learning, Econometrics, Financial Accounting, Data Visualization</span><span class="zh hidden">相关课程：机器学习、计量经济学、财务会计、数据可视化</span></li>
+                        </ul>
+                    </article>
+                    <article class="cv-entry">
+                        <div class="cv-entry-head">
+                            <h4 class="cv-org"><span class="en">RDFZ ICC</span><span class="zh hidden">人大附中</span></h4>
+                            <span class="cv-loc"></span>
+                            <p class="cv-role"><span class="en">A Level Curriculum</span><span class="zh hidden">A Level 课程体系</span></p>
+                            <span class="cv-date"><span class="en">Sep 2018 - June 2021</span><span class="zh hidden">2018年9月 - 2021年6月</span></span>
+                        </div>
+                        <ul class="cv-points">
+                            <li><span class="en">Graded A* in AL Further Mathematics, Mathematics, Economics and Physics</span><span class="zh hidden">在进阶数学、数学、经济和物理选考拿到A*成绩</span></li>
+                        </ul>
+                    </article>
+                    </section>
+                    <section class="cv-group" aria-labelledby="cv-experience">
+                        <h3 id="cv-experience"><span class="en">Work Experience</span><span class="zh hidden">工作经历</span></h3>
+                    <article class="cv-entry">
+                        <div class="cv-entry-head">
+                            <h4 class="cv-org"><span class="en">Bank of America</span><span class="zh hidden">美国银行</span></h4>
+                            <span class="cv-loc"><span class="en">New York, New York</span><span class="zh hidden">纽约州纽约市</span></span>
+                            <p class="cv-role"><span class="en">Sales &amp; Trading Summer Associate, Municipal &amp; Mortgage Products</span><span class="zh hidden">销售与交易暑期助理，市政债券与抵押贷款产品</span></p>
+                            <span class="cv-date"><span class="en">Jun 2026 – Aug 2026</span><span class="zh hidden">2026年6月 – 2026年8月</span></span>
+                        </div>
+                        <ul class="cv-points">
+                            <li><span class="en">Built a municipal-bond liquidity scoring algorithm integrating pricing, bond characteristics, trading dynamics, and event effects across 5 machine-learning and survival models into a unified market liquidity measure</span><span class="zh hidden">构建市政债券流动性评分算法，整合定价、债券特征、交易动态与事件效应，并将5种机器学习及生存分析模型汇总为统一的市场流动性指标</span></li>
+                            <li><span class="en">Developed 3 TBA dollar-roll trading signals measuring cross-coupon liquidity exposure, relative-value dislocations, and mean-reversion timing, using yield and cheapest-to-deliver divergences to identify technical trading opportunities</span><span class="zh hidden">开发3个TBA dollar roll（美元滚动交易）信号，衡量跨票息流动性敞口、相对价值错位与均值回归时机，并利用收益率及最便宜可交割券的偏离识别技术性交易机会</span></li>
+                            <li><span class="en">Analyzed SBA 504 first-lien credit risk and relative value, benchmarking historical second-lien defaults and stressed mortgage severities, reconstructing capital-structure loss exposure, and comparing spreads with similar-risk CMBS</span><span class="zh hidden">分析SBA 504第一顺位贷款的信用风险与相对价值，以历史第二顺位贷款违约情况及压力情景下的抵押贷款损失严重程度为基准，重构资本结构损失敞口，并与风险相近的CMBS利差进行比较</span></li>
+                        </ul>
+                    </article>
+                    <article class="cv-entry">
+                        <div class="cv-entry-head">
+                            <h4 class="cv-org"><span class="en">CFETS</span><span class="zh hidden">中国外汇交易中心（CFETS）</span></h4>
+                            <span class="cv-loc"><span class="en">Shanghai</span><span class="zh hidden">上海</span></span>
+                            <p class="cv-role"><span class="en">FICC Intern</span><span class="zh hidden">市场二部实习生</span></p>
+                            <span class="cv-date"><span class="en">Jul 2025 – Sep 2025</span><span class="zh hidden">2025年7月 – 2025年9月</span></span>
+                        </div>
+                        <ul class="cv-points">
+                            <li><span class="en">Analyzed issuance and pricing of Chinese government and policy bank bonds; assessed implicit debt and yield dynamics</span><span class="zh hidden">分析国债与政策性金融债发行及定价，评估隐性债务与收益率变化</span></li>
+                            <li><span class="en">Evaluated project defaults, debt restructurings, and fiscal policy to support credit risk and regulatory analysis</span><span class="zh hidden">研究项目违约、债务重组与财政政策，支持信用风险与监管分析</span></li>
+                            <li><span class="en">Applied PCA to decompose macro shocks on treasury yields into short-term volatility and long-term factors</span><span class="zh hidden">运用PCA分解宏观冲击对国债收益率的短期波动与长期因素</span></li>
+                        </ul>
+                    </article>
+                    <article class="cv-entry">
+                        <div class="cv-entry-head">
+                            <h4 class="cv-org"><span class="en">Invesco</span><span class="zh hidden">景顺亚太</span></h4>
+                            <span class="cv-loc"><span class="en">Hong Kong</span><span class="zh hidden">香港</span></span>
+                            <p class="cv-role"><span class="en">Fixed Income Intern</span><span class="zh hidden">固定收益实习生</span></p>
+                            <span class="cv-date"><span class="en">June 2024 - Dec 2024</span><span class="zh hidden">2024年6月 - 2024年12月</span></span>
+                        </div>
+                        <ul class="cv-points">
+                            <li><span class="en">Developed investment pitches for 6 open-end funds with regional projects like Make in India</span><span class="zh hidden">为6支开放式基金制定投资方案，整合区域项目（如"印度制造"）</span></li>
+                            <li><span class="en">Compiled credit opinions using Decision Tree models and Python B Quant analysis</span><span class="zh hidden">运用决策树模型生成信贷意见，通过Python B Quant分析财务报告</span></li>
+                            <li><span class="en">Engineered NLP model to compute market sentiment from Federal Reserve speeches</span><span class="zh hidden">构建自然语言处理模型计算美联储讲话的市场情绪评分</span></li>
+                            <li><span class="en">Identified US-China geopolitical risks and investment opportunities in Mexico/India</span><span class="zh hidden">分析中美地缘政治风险及墨西哥/印度投资机遇</span></li>
+                        </ul>
+                    </article>
+                    <article class="cv-entry">
+                        <div class="cv-entry-head">
+                            <h4 class="cv-org"><span class="en">China CITIC Bank International</span><span class="zh hidden">中信国际</span></h4>
+                            <span class="cv-loc"><span class="en">Alhambra</span><span class="zh hidden">洛杉矶县</span></span>
+                            <p class="cv-role"><span class="en">Research Intern</span><span class="zh hidden">研究实习生</span></p>
+                            <span class="cv-date"><span class="en">Aug 2023 - Dec 2023</span><span class="zh hidden">2023年8月 - 2023年12月</span></span>
+                        </div>
+                        <ul class="cv-points">
+                            <li><span class="en">Published research on China FOREX and US Commercial Real Estate loan impacts</span><span class="zh hidden">发表中国外汇及美国商业房地产贷款政策影响研究</span></li>
+                            <li><span class="en">Analyzed 6 successful real estate restructurings during Financial Crisis/COVID</span><span class="zh hidden">分析6例金融危机/疫情期间成功房地产重组案例</span></li>
+                            <li><span class="en">Compared capital structures of outperforming vs underperforming companies</span><span class="zh hidden">对比表现优异企业与表现不佳企业的资本结构</span></li>
+                        </ul>
+                    </article>
+                    <article class="cv-entry">
+                        <div class="cv-entry-head">
+                            <h4 class="cv-org"><span class="en">CLSA</span><span class="zh hidden">中信里昂证券</span></h4>
+                            <span class="cv-loc"><span class="en">Hong Kong</span><span class="zh hidden">香港</span></span>
+                            <p class="cv-role"><span class="en">Finance Intern</span><span class="zh hidden">金融实习生</span></p>
+                            <span class="cv-date"><span class="en">June 2023 - Aug 2023</span><span class="zh hidden">2023年6月 - 2023年8月</span></span>
+                        </div>
+                        <ul class="cv-points">
+                            <li><span class="en">Optimized data systems using Alteryx/UiPath and coordinated 6 cross-department groups</span><span class="zh hidden">使用Alteryx/UiPath优化数据系统，协调6个跨部门小组</span></li>
+                            <li><span class="en">Automated quarterly reports with Python web scraping from HKEX</span><span class="zh hidden">通过Python爬取港交所数据自动化生成季度报告</span></li>
+                            <li><span class="en">Researched Consumer Behavior theory in social media applications</span><span class="zh hidden">研究消费者行为理论在社交媒体中的应用</span></li>
+                        </ul>
+                    </article>
+                    </section>
                 </div>
             </div>
         </section>
 
-
-        <!-- Projects Section -->
-        <section id="projects" class="py-16 md:py-24 bg-white">
-            <div class="container mx-auto px-4 sm:px-6 lg:px-8">
-                <div class="text-center mb-16">
-                    <h2 class="text-[clamp(1.75rem,3vw,2.5rem)] font-bold text-dark mb-4">
-                        <span class="en">Projects &amp; Research</span>
-                        <span class="zh hidden">项目与研究</span>
-                    </h2>
-                    <div class="w-20 h-1 bg-primary mx-auto rounded-full"></div>
-                </div>
-
-                <!-- Project cards are rendered from PROJECT_DATA below. -->
-                <div id="projects-grid" class="grid sm:grid-cols-2 lg:grid-cols-3 gap-8"></div>
+<!-- Projects: data-driven from PROJECT_DATA -->
+        <section id="projects" class="section">
+            <div class="container">
+                <header class="section-head">
+                    <h2><span class="en">Projects</span><span class="zh hidden">项目</span></h2>
+                    <div class="project-filters" id="project-filters" role="group" aria-label="Filter projects"></div>
+                </header>
+                <div id="projects-grid" class="project-grid"></div>
             </div>
         </section>
 
@@ -1538,13 +560,13 @@
         
         <!-- 垂直排列的社交媒体链接 -->
         <div class="flex flex-col gap-4">
-            <a href="https://www.linkedin.com/in/henry-wang-361633283/" target="_blank" class="w-full bg-[#0077B5]/10 hover:bg-[#0077B5]/20 text-[#0077B5] py-3 px-4 rounded-lg flex items-center justify-center transition-all duration-200 transform hover:-translate-y-1 hover:shadow-md">
-                <i class="fa-brands fa-linkedin mr-2"></i>
+            <a href="https://www.linkedin.com/in/henry-wang-361633283/" target="_blank" aria-label="LinkedIn" title="LinkedIn" class="w-full bg-[#0077B5]/10 hover:bg-[#0077B5]/20 text-[#0077B5] py-3 px-4 rounded-lg flex items-center justify-center transition-all duration-200 transform hover:-translate-y-1 hover:shadow-md">
+                <i class="fa-brands fa-linkedin-in mr-2" aria-hidden="true"></i>
                 <span class="en">LinkedIn</span>
                 <span class="zh hidden">领英</span>
             </a>
-            <a href="https://www.instagram.com/wlele__/" target="_blank" class="w-full bg-[#E4405F]/10 hover:bg-[#E4405F]/20 text-[#E4405F] py-3 px-4 rounded-lg flex items-center justify-center transition-all duration-200 transform hover:-translate-y-1 hover:shadow-md">
-                <i class="fa-brands fa-instagram mr-2"></i>
+            <a href="https://www.instagram.com/wlele__/" target="_blank" aria-label="Instagram" title="Instagram" class="w-full bg-[#E4405F]/10 hover:bg-[#E4405F]/20 text-[#E4405F] py-3 px-4 rounded-lg flex items-center justify-center transition-all duration-200 transform hover:-translate-y-1 hover:shadow-md">
+                <i class="fa-brands fa-instagram mr-2" aria-hidden="true"></i>
                 <span class="en">Instagram</span>
                 <span class="zh hidden">Instagram</span>
             </a>
@@ -1570,10 +592,10 @@
                         <span class="zh hidden"></span> -->
                     </p>
                     <div class="flex space-x-4">
-                        <a href="https://www.linkedin.com/in/henry-wang-361633283/" target="_blank" class="text-gray-400 hover:text-white transition-colors duration-200">
+                        <a href="https://www.linkedin.com/in/henry-wang-361633283/" target="_blank" aria-label="LinkedIn" class="text-gray-400 hover:text-white transition-colors duration-200">
                             <i class="fa-brands fa-linkedin"></i>
                         </a>
-                        <a href="https://www.instagram.com/wlele__/" target="_blank" class="text-gray-400 hover:text-white transition-colors duration-200">
+                        <a href="https://www.instagram.com/wlele__/" target="_blank" aria-label="Instagram" class="text-gray-400 hover:text-white transition-colors duration-200">
                             <i class="fa-brands fa-instagram"></i>
                         </a>
                     </div>
@@ -1586,22 +608,10 @@
                         <span class="zh hidden">快速链接</span>
                     </h3>
                     <ul class="space-y-2">
-                        <li><a href="#home" class="text-gray-400 hover:text-white transition-colors duration-200">
-                            <span class="en">Home</span>
-                            <span class="zh hidden">主页</span>
-                        </a></li>
-                        <li><a href="#experience" class="text-gray-400 hover:text-white transition-colors duration-200">
-                            <span class="en">Work</span>
-                            <span class="zh hidden">履历</span>
-                        </a></li>
-                        <li><a href="#interests" class="text-gray-400 hover:text-white transition-colors duration-200">
-                            <span class="en">Interests</span>
-                            <span class="zh hidden">兴趣</span>
-                        </a></li>
-                        <li><a href="#contact" class="text-gray-400 hover:text-white transition-colors duration-200">
-                            <span class="en">Contact</span>
-                            <span class="zh hidden">联系</span>
-                        </a></li>
+                        <li><a href="#cv"><span class="en">CV</span><span class="zh hidden">简历</span></a></li>
+                        <li><a href="#projects"><span class="en">Projects</span><span class="zh hidden">项目</span></a></li>
+                        <li><a href="#interests"><span class="en">Interests</span><span class="zh hidden">兴趣</span></a></li>
+                        <li><a href="#contact"><span class="en">Contact</span><span class="zh hidden">联系</span></a></li>
                     </ul>
                 </div>
                 
@@ -1634,111 +644,124 @@
     </footer>
 
     <script src="data/recipes.js"></script>
+
+    <dialog class="project-dialog" id="project-dialog" aria-labelledby="project-dialog-title">
+        <div class="pd-shell">
+            <button type="button" class="pd-close" data-pd-close aria-label="Close">×</button>
+            <div class="pd-media"><img id="pd-image" alt=""></div>
+            <div class="pd-body">
+                <p class="pd-category" id="pd-category"></p>
+                <h3 class="pd-title" id="project-dialog-title"></h3>
+                <div class="pd-tags" id="pd-tags"></div>
+                <ul class="pd-points" id="pd-points"></ul>
+            </div>
+            <div class="pd-nav">
+                <button type="button" class="pd-step" data-pd-step="-1" aria-label="Previous project">‹</button>
+                <span class="pd-counter" id="pd-counter"></span>
+                <button type="button" class="pd-step" data-pd-step="1" aria-label="Next project">›</button>
+            </div>
+        </div>
+    </dialog>
     <script>
         const homepageRecipeTotal = Array.isArray(window.RECIPES) ? window.RECIPES.length : 0;
         document.querySelectorAll('[data-home-recipe-count]').forEach(element => { element.textContent = homepageRecipeTotal; });
 
-        // Mobile menu toggle
+        const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
+        const navbar = document.getElementById('navbar');
         const mobileMenuButton = document.getElementById('mobile-menu-button');
         const mobileMenu = document.getElementById('mobile-menu');
-        
-        mobileMenuButton.addEventListener('click', () => {
-            mobileMenu.classList.toggle('hidden');
-        });
-        
-        // Language switcher
-        const langButtons = document.querySelectorAll('[id^="lang-"]');
-        
-        langButtons.forEach(button => {
-            button.addEventListener('click', () => {
-                const lang = button.id.split('-')[1];
-                localStorage.setItem('henry-site-language', lang);
-                document.documentElement.lang = lang === 'zh' ? 'zh-CN' : 'en';
-                
-                // Update active language button
-                document.querySelectorAll('[id^="lang-"]').forEach(btn => {
-                    if(btn.id.includes('mobile')) return;
-                    btn.classList.remove('bg-primary', 'text-white');
-                    btn.classList.add('text-dark');
-                });
-                
-                document.querySelectorAll(`[id^="lang-${lang}"]:not([id*="mobile"])`).forEach(btn => {
-                    btn.classList.add('bg-primary', 'text-white');
-                    btn.classList.remove('text-dark');
-                });
-                
-                // Show content for selected language
-                document.querySelectorAll('.en, .zh').forEach(el => {
-                    el.classList.add('hidden');
-                });
-                
-                document.querySelectorAll(`.${lang}`).forEach(el => {
-                    el.classList.remove('hidden');
-                });
+        let currentLanguage = 'en';
+        const t = (en, zh) => (currentLanguage === 'zh' ? zh : en);
 
-                document.querySelector('[data-photography-direction="-1"]')?.setAttribute('aria-label', lang === 'zh' ? '上一张照片' : 'Previous photograph');
-                document.querySelector('[data-photography-direction="1"]')?.setAttribute('aria-label', lang === 'zh' ? '下一张照片' : 'Next photograph');
-                
-                // Close mobile menu if open
-                if (!mobileMenu.classList.contains('hidden')) {
-                    mobileMenu.classList.add('hidden');
-                }
-            });
-        });
-        
-        // Smooth scrolling for anchor links
+        // ---------- Mobile menu ----------
+        const setMobileMenu = open => {
+            mobileMenu.classList.toggle('hidden', !open);
+            mobileMenuButton.setAttribute('aria-expanded', String(open));
+        };
+        mobileMenuButton.addEventListener('click', () => setMobileMenu(mobileMenu.classList.contains('hidden')));
+
+        // ---------- Smooth scrolling ----------
         document.querySelectorAll('a[href^="#"]').forEach(anchor => {
-            anchor.addEventListener('click', function(e) {
-                e.preventDefault();
-                
-                const targetId = this.getAttribute('href');
-                const targetElement = document.querySelector(targetId);
-                
-                if (targetElement) {
-                    window.scrollTo({
-                        top: targetElement.offsetTop - 80,
-                        behavior: 'smooth'
-                    });
-
-                    if (mobileMenu.contains(this)) {
-                        mobileMenu.classList.add('hidden');
-                    }
-                }
+            anchor.addEventListener('click', event => {
+                const target = document.querySelector(anchor.getAttribute('href'));
+                if (!target) return;
+                event.preventDefault();
+                const top = anchor.getAttribute('href') === '#home' ? 0 : target.getBoundingClientRect().top + window.scrollY - 63;
+                window.scrollTo({ top, behavior: reducedMotion.matches ? 'auto' : 'smooth' });
+                setMobileMenu(false);
             });
         });
-        
-        // Navbar scroll effect
-        const navbar = document.getElementById('navbar');
-        
-        window.addEventListener('scroll', () => {
-            if (window.scrollY > 50) {
-                navbar.classList.add('shadow-md');
-                navbar.classList.remove('bg-white/90');
-                navbar.classList.add('bg-white');
-            } else {
-                navbar.classList.remove('shadow-md');
-                navbar.classList.add('bg-white/90');
-                navbar.classList.remove('bg-white');
-            }
-        });
-        
-        // Contact form submission
-        const contactForm = document.getElementById('contact-form');
-        
-        if (contactForm) {
-            contactForm.addEventListener('submit', (e) => {
-                e.preventDefault();
-                
-                // Here you would typically send the form data to a server
-                // For demo purposes, we'll just show a success message
-                alert('Thank you for your message! I will get back to you soon.');
-                contactForm.reset();
-            });
-        }
 
+        // ---------- Header state, scroll progress, scroll-spy ----------
+        const progressBar = navbar.querySelector('.scroll-progress');
+        const navIndicator = navbar.querySelector('.nav-indicator');
+        const spySections = ['cv', 'projects', 'interests', 'contact'].map(id => document.getElementById(id)).filter(Boolean);
+        let activeSection = null;
+
+        const moveNavIndicator = () => {
+            const link = activeSection && navbar.querySelector(`.nav-links a[data-section="${activeSection}"]`);
+            if (!link || !link.offsetWidth) { navIndicator.style.opacity = '0'; return; }
+            navIndicator.style.opacity = '1';
+            navIndicator.style.width = `${link.offsetWidth}px`;
+            navIndicator.style.transform = `translateX(${link.offsetLeft}px)`;
+        };
+
+        const setActiveSection = id => {
+            if (id === activeSection) return;
+            activeSection = id;
+            document.querySelectorAll('[data-section]').forEach(link => {
+                const isActive = link.dataset.section === id;
+                link.classList.toggle('is-active', isActive);
+                if (isActive) link.setAttribute('aria-current', 'location'); else link.removeAttribute('aria-current');
+            });
+            moveNavIndicator();
+        };
+
+        const updateScrollState = () => {
+            const y = window.scrollY;
+            navbar.classList.toggle('is-scrolled', y > 50);
+            const max = document.documentElement.scrollHeight - window.innerHeight;
+            progressBar.style.transform = `scaleX(${max > 0 ? Math.min(y / max, 1) : 0})`;
+
+            const line = y + window.innerHeight * 0.35;
+            let current = null;
+            spySections.forEach(section => { if (section.offsetTop <= line) current = section.id; });
+            if (max > 0 && y >= max - 4) current = spySections[spySections.length - 1]?.id ?? current;
+            setActiveSection(current);
+        };
+
+        window.addEventListener('scroll', updateScrollState, { passive: true });
+        window.addEventListener('resize', () => { updateScrollState(); moveNavIndicator(); });
+
+        // ---------- Reveal on scroll ----------
+        const revealObserver = 'IntersectionObserver' in window ? new IntersectionObserver(entries => {
+            entries.forEach(entry => {
+                if (!entry.isIntersecting) return;
+                entry.target.classList.add('is-visible');
+                revealObserver.unobserve(entry.target);
+            });
+        }, { rootMargin: '0px 0px -8% 0px', threshold: 0.08 }) : null;
+
+        const observeReveal = (elements, step = 70) => {
+            Array.from(elements).forEach((element, index) => {
+                if (!revealObserver || reducedMotion.matches) { element.classList.add('is-visible'); return; }
+                element.classList.add('reveal');
+                element.style.setProperty('--reveal-delay', `${(index % 6) * step}ms`);
+                revealObserver.observe(element);
+            });
+        };
+
+        document.documentElement.classList.add('motion-ready');
+        document.querySelectorAll('.section-head').forEach(head => observeReveal([head]));
+        document.querySelectorAll('.cv-group').forEach(group => observeReveal(group.querySelectorAll(':scope > h3, .cv-entry'), 60));
+        observeReveal(document.querySelectorAll('#interests .interest-item'), 80);
+        observeReveal(document.querySelectorAll('#contact .space-y-6 > div, #contact .md\\:col-span-1'), 80);
+
+        // ---------- Projects ----------
         const PROJECT_DATA = [
             {
                 id: 'derivative-trading-simulation-fund',
+                category: 'investment', // investment | research | product | community
                 image: 'img/trade.jpg',
                 title: {
                     en: 'Derivative-Trading Simulation Fund',
@@ -1773,6 +796,7 @@
             },
             {
                 id: 'real-estate-financial-model',
+                category: 'research', // investment | research | product | community
                 image: 'img/reg.jpg',
                 title: {
                     en: 'Real Estate Financial Model',
@@ -1807,6 +831,7 @@
             },
             {
                 id: 'ghana-economic-research',
+                category: 'research', // investment | research | product | community
                 image: 'img/ghana.jpg',
                 title: {
                     en: 'Ghana Economic Research',
@@ -1841,6 +866,7 @@
             },
             {
                 id: 'e-payment-economic-impact',
+                category: 'research', // investment | research | product | community
                 image: 'img/epayment.jpg',
                 title: {
                     en: 'E-Payment Economic Impact',
@@ -1875,6 +901,7 @@
             },
             {
                 id: 'camera-autofucos-algorithms-analysis',
+                category: 'research', // investment | research | product | community
                 image: 'img/af.jpg',
                 title: {
                     en: 'Camera Autofucos Algorithms Analysis',
@@ -1909,6 +936,7 @@
             },
             {
                 id: 'work-from-home-effects-evaluation',
+                category: 'research', // investment | research | product | community
                 image: 'img/stata.jpg',
                 title: {
                     en: 'Work-From-Home Effects Evaluation',
@@ -1943,6 +971,7 @@
             },
             {
                 id: 'usc-transportation-heatmap',
+                category: 'product', // investment | research | product | community
                 image: 'img/figma3.jpg',
                 title: {
                     en: 'USC Transportation Heatmap',
@@ -1977,6 +1006,7 @@
             },
             {
                 id: 'sickle-cell-anaemia-diet-plan-app-design',
+                category: 'product', // investment | research | product | community
                 image: 'img/figma.jpg',
                 title: {
                     en: 'Sickle Cell Anaemia Diet Plan App Design',
@@ -2011,6 +1041,7 @@
             },
             {
                 id: 'assistant-tutoring-local-schools',
+                category: 'community', // investment | research | product | community
                 image: 'img/fossil.jpg',
                 title: {
                     en: 'Assistant Tutoring in Local Schools',
@@ -2043,6 +1074,14 @@
             }
         ];
 
+        const PROJECT_CATEGORIES = {
+            all: { en: 'All', zh: '全部' },
+            investment: { en: 'Investment & Signals', zh: '投资与信号' },
+            research: { en: 'Research & Modeling', zh: '研究与建模' },
+            product: { en: 'Product & Design', zh: '产品与设计' },
+            community: { en: 'Community', zh: '社区' }
+        };
+
         const escapeProjectHTML = value => String(value)
             .replaceAll('&', '&amp;')
             .replaceAll('<', '&lt;')
@@ -2050,49 +1089,149 @@
             .replaceAll('"', '&quot;')
             .replaceAll("'", '&#039;');
 
-        const renderProjectCard = project => {
-            const tags = project.tags.en.map((tag, index) => `
-                <span class="text-xs text-gray-500 bg-gray-100 px-3 py-1 rounded-full">
-                    <span class="en">${escapeProjectHTML(tag)}</span>
-                    <span class="zh hidden">${escapeProjectHTML(project.tags.zh[index])}</span>
-                </span>
-            `).join('');
-            const englishDetails = project.details.en.map(detail => `<li>${escapeProjectHTML(detail)}</li>`).join('');
-            const chineseDetails = project.details.zh.map(detail => `<li>${escapeProjectHTML(detail)}</li>`).join('');
+        const projectsGrid = document.getElementById('projects-grid');
+        const projectFilters = document.getElementById('project-filters');
+        let activeProjectCategory = 'all';
 
-            return `
-                <article class="bg-white rounded-xl overflow-hidden shadow-sm hover:shadow-lg transition-all duration-300 transform group relative hover:scale-105 hover:z-10 project-card" data-project-id="${escapeProjectHTML(project.id)}" tabindex="0" role="group" aria-label="Project details: ${escapeProjectHTML(project.title.en)}">
-                    <img src="${escapeProjectHTML(project.image)}" alt="" class="w-full h-48 object-contain" loading="lazy" decoding="async">
-                    <div class="p-6 project-outline">
-                        <h3 class="font-bold text-lg text-dark mb-2">
-                            <span class="en">${escapeProjectHTML(project.title.en)}</span>
-                            <span class="zh hidden">${escapeProjectHTML(project.title.zh)}</span>
-                        </h3>
-                        <p class="text-gray-600 mb-4">
-                            <span class="en">${escapeProjectHTML(project.shortDescription.en)}</span>
-                            <span class="zh hidden">${escapeProjectHTML(project.shortDescription.zh)}</span>
-                        </p>
-                        <div class="flex items-center flex-wrap gap-2">${tags}</div>
-                    </div>
-                    <div class="absolute inset-0 bg-white p-6 opacity-0 overflow-auto project-detail" aria-hidden="true">
-                        <h3 class="en font-bold text-lg text-dark mb-3">${escapeProjectHTML(project.detailTitle.en)}</h3>
-                        <h3 class="zh hidden font-bold text-lg text-dark mb-3">${escapeProjectHTML(project.detailTitle.zh)}</h3>
-                        <ul class="en list-disc pl-5 space-y-2">${englishDetails}</ul>
-                        <ul class="zh hidden list-disc pl-5 space-y-2">${chineseDetails}</ul>
-                    </div>
-                </article>
-            `;
+        const visibleProjects = () => PROJECT_DATA.filter(project => activeProjectCategory === 'all' || project.category === activeProjectCategory);
+        const categoryLabel = key => PROJECT_CATEGORIES[key]?.[currentLanguage] ?? '';
+
+        const renderProjectFilters = () => {
+            const keys = Object.keys(PROJECT_CATEGORIES).filter(key => key === 'all' || PROJECT_DATA.some(project => project.category === key));
+            projectFilters.innerHTML = keys.map(key => {
+                const count = key === 'all' ? PROJECT_DATA.length : PROJECT_DATA.filter(project => project.category === key).length;
+                const active = key === activeProjectCategory;
+                return `<button type="button" class="pill-button${active ? ' is-active' : ''}" data-category="${key}" aria-pressed="${active}">${escapeProjectHTML(categoryLabel(key))} <span class="pill-count">${count}</span></button>`;
+            }).join('');
         };
 
-        const projectsGrid = document.getElementById('projects-grid');
-        if (projectsGrid) {
-            projectsGrid.innerHTML = PROJECT_DATA.map(renderProjectCard).join('');
-        }
+        const renderProjectCard = (project, index) => `
+            <button type="button" class="project-card" data-project-id="${escapeProjectHTML(project.id)}" style="--card-index:${index}">
+                <span class="project-media"><img src="${escapeProjectHTML(project.image)}" alt="" loading="lazy" decoding="async"></span>
+                <span class="project-body">
+                    <span class="project-category">${escapeProjectHTML(categoryLabel(project.category))}</span>
+                    <span class="project-title">${escapeProjectHTML(project.title[currentLanguage])}</span>
+                    <span class="project-summary">${escapeProjectHTML(project.shortDescription[currentLanguage])}</span>
+                    <span class="project-tags">${project.tags[currentLanguage].map(tag => `<span>${escapeProjectHTML(tag)}</span>`).join('')}</span>
+                </span>
+                <span class="project-open" aria-hidden="true">+</span>
+            </button>`;
+
+        const renderProjects = ({ animate = false } = {}) => {
+            projectsGrid.innerHTML = visibleProjects().map(renderProjectCard).join('');
+            const cards = projectsGrid.querySelectorAll('.project-card');
+            if (animate && !reducedMotion.matches) {
+                cards.forEach(card => card.classList.add('is-entering'));
+            } else {
+                observeReveal(cards, 60);
+            }
+        };
+
+        projectFilters.addEventListener('click', event => {
+            const button = event.target.closest('[data-category]');
+            if (!button || button.dataset.category === activeProjectCategory) return;
+            activeProjectCategory = button.dataset.category;
+            renderProjectFilters();
+            renderProjects({ animate: true });
+        });
+
+        // Project detail dialog
+        const projectDialog = document.getElementById('project-dialog');
+        let dialogIndex = 0;
+        let dialogReturnFocus = null;
+
+        const renderProjectDialog = () => {
+            const list = visibleProjects();
+            const project = list[dialogIndex];
+            if (!project) return;
+            document.getElementById('pd-image').src = project.image;
+            document.getElementById('pd-category').textContent = categoryLabel(project.category);
+            document.getElementById('project-dialog-title').textContent = project.detailTitle[currentLanguage];
+            document.getElementById('pd-tags').innerHTML = project.tags[currentLanguage].map(tag => `<span>${escapeProjectHTML(tag)}</span>`).join('');
+            document.getElementById('pd-points').innerHTML = project.details[currentLanguage].map(detail => `<li>${escapeProjectHTML(detail)}</li>`).join('');
+            document.getElementById('pd-counter').textContent = `${dialogIndex + 1} / ${list.length}`;
+            projectDialog.querySelector('.pd-body').scrollTop = 0;
+            projectDialog.querySelector('.pd-shell').scrollTop = 0;
+            projectDialog.querySelector('[data-pd-close]').setAttribute('aria-label', t('Close', '关闭'));
+            projectDialog.querySelector('[data-pd-step="-1"]').setAttribute('aria-label', t('Previous project', '上一个项目'));
+            projectDialog.querySelector('[data-pd-step="1"]').setAttribute('aria-label', t('Next project', '下一个项目'));
+        };
+
+        const openProjectDialog = id => {
+            dialogIndex = Math.max(0, visibleProjects().findIndex(project => project.id === id));
+            dialogReturnFocus = document.activeElement;
+            renderProjectDialog();
+            projectDialog.showModal();
+            document.documentElement.classList.add('dialog-open');
+        };
+
+        const closeProjectDialog = () => {
+            if (!projectDialog.open) return;
+            projectDialog.classList.add('is-closing');
+            const finish = () => {
+                projectDialog.classList.remove('is-closing');
+                projectDialog.close();
+            };
+            if (reducedMotion.matches) finish(); else setTimeout(finish, 160);
+        };
+
+        projectDialog.addEventListener('close', () => {
+            document.documentElement.classList.remove('dialog-open');
+            dialogReturnFocus?.focus?.({ preventScroll: true });
+        });
+
+        const stepProjectDialog = direction => {
+            const total = visibleProjects().length;
+            dialogIndex = (dialogIndex + direction + total) % total;
+            const shell = projectDialog.querySelector('.pd-shell');
+            shell.classList.remove('is-stepping');
+            void shell.offsetWidth;
+            shell.classList.add('is-stepping');
+            renderProjectDialog();
+        };
+
+        projectsGrid.addEventListener('click', event => {
+            const card = event.target.closest('.project-card');
+            if (card) openProjectDialog(card.dataset.projectId);
+        });
+        projectDialog.addEventListener('click', event => {
+            if (event.target === projectDialog || event.target.closest('[data-pd-close]')) closeProjectDialog();
+            const step = event.target.closest('[data-pd-step]');
+            if (step) stepProjectDialog(Number(step.dataset.pdStep));
+        });
+        projectDialog.addEventListener('cancel', event => { event.preventDefault(); closeProjectDialog(); });
+        projectDialog.addEventListener('keydown', event => {
+            if (event.key === 'ArrowRight') stepProjectDialog(1);
+            if (event.key === 'ArrowLeft') stepProjectDialog(-1);
+        });
+
+        // ---------- Language ----------
+        const applyLanguage = lang => {
+            currentLanguage = lang;
+            localStorage.setItem('henry-site-language', lang);
+            document.documentElement.lang = lang === 'zh' ? 'zh-CN' : 'en';
+            document.querySelectorAll('[id^="lang-"]').forEach(button => {
+                const isActive = button.id.startsWith(`lang-${lang}`);
+                button.classList.toggle('is-active', isActive);
+                button.setAttribute('aria-pressed', String(isActive));
+            });
+            document.querySelectorAll('.en, .zh').forEach(element => element.classList.toggle('hidden', !element.classList.contains(lang)));
+            document.querySelector('[data-photography-direction="-1"]')?.setAttribute('aria-label', t('Previous photograph', '上一张照片'));
+            document.querySelector('[data-photography-direction="1"]')?.setAttribute('aria-label', t('Next photograph', '下一张照片'));
+            mobileMenuButton.setAttribute('aria-label', t('Open menu', '打开菜单'));
+            renderProjectFilters();
+            renderProjects();
+            if (projectDialog.open) renderProjectDialog();
+            moveNavIndicator();
+            setMobileMenu(false);
+        };
+        document.querySelectorAll('[id^="lang-"]').forEach(button => {
+            button.addEventListener('click', () => applyLanguage(button.id.split('-')[1]));
+        });
 
         const SITE_INTERACTION_CONFIG = {
             PHOTOGRAPHY_SLIDE_INTERVAL: 2000,
-            INTEREST_VIDEO_PLAYBACK_RATE: 1.35,
-            ENABLE_PROJECT_PIN: true
+            INTEREST_VIDEO_PLAYBACK_RATE: 1.35
         };
 
         // Photography preview: desktop hover, mobile in-view autoplay, arrows, and swipe share one timer.
@@ -2101,7 +1240,6 @@
         const photographyControls = photographySlideshow ? Array.from(photographySlideshow.querySelectorAll('[data-photography-direction]')) : [];
         const finePointer = window.matchMedia('(hover: hover) and (pointer: fine)');
         const mobilePhotographyLayout = window.matchMedia('(max-width: 767px)');
-        const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
         let photographyFrameIndex = 0;
         let photographyTimer = null;
         let photographyHovered = false;
@@ -2210,61 +1348,9 @@
             card.addEventListener('mouseleave', () => video.pause());
         });
 
-        // Research cards: default summaries stay visible; hover/focus reveals full details.
-        const projectSurfaces = document.querySelectorAll('#projects .group');
-        const projectDetailsAreStatic = window.matchMedia('(hover: none), (pointer: coarse), (max-width: 767px)').matches;
-
-        const setProjectDetailAccessibility = (surface, isVisible) => {
-            surface.querySelector('.project-detail')?.setAttribute('aria-hidden', String(!isVisible));
-        };
-
-        projectSurfaces.forEach(surface => {
-            setProjectDetailAccessibility(surface, projectDetailsAreStatic);
-            surface.addEventListener('pointerenter', () => {
-                if (!surface.classList.contains('is-detail-suppressed')) {
-                    surface.classList.add('is-detail-preview');
-                    setProjectDetailAccessibility(surface, true);
-                }
-            });
-            surface.addEventListener('pointerleave', () => {
-                surface.classList.remove('is-detail-preview', 'is-detail-suppressed');
-                setProjectDetailAccessibility(surface, surface.classList.contains('is-detail-open') || projectDetailsAreStatic);
-            });
-            surface.addEventListener('focusin', () => {
-                if (!surface.classList.contains('is-detail-suppressed')) {
-                    surface.classList.add('is-detail-preview');
-                    setProjectDetailAccessibility(surface, true);
-                }
-            });
-            surface.addEventListener('focusout', () => {
-                if (!surface.classList.contains('is-detail-open')) surface.classList.remove('is-detail-preview');
-                setProjectDetailAccessibility(surface, surface.classList.contains('is-detail-open') || projectDetailsAreStatic);
-            });
-        });
-
-        // EXPERIMENTAL — PROJECT PIN. Set ENABLE_PROJECT_PIN to false above to disable.
-        if (SITE_INTERACTION_CONFIG.ENABLE_PROJECT_PIN) {
-            projectSurfaces.forEach(surface => {
-                surface.addEventListener('click', () => {
-                    const shouldPin = !surface.classList.contains('is-detail-open');
-                    projectSurfaces.forEach(project => {
-                        project.classList.remove('is-detail-open', 'is-detail-preview', 'is-detail-suppressed');
-                        setProjectDetailAccessibility(project, projectDetailsAreStatic);
-                    });
-                    if (shouldPin) {
-                        surface.classList.add('is-detail-open', 'is-detail-preview');
-                        setProjectDetailAccessibility(surface, true);
-                    } else {
-                        surface.classList.add('is-detail-suppressed');
-                        setProjectDetailAccessibility(surface, projectDetailsAreStatic);
-                        surface.blur();
-                    }
-                });
-            });
-        }
-
-        const savedLanguage = localStorage.getItem('henry-site-language');
-        if (savedLanguage === 'zh') document.getElementById('lang-zh')?.click();
+        applyLanguage(localStorage.getItem('henry-site-language') === 'zh' ? 'zh' : 'en');
+        updateScrollState();
+        document.fonts?.ready.then(moveNavIndicator);
     </script>
 </body>
 </html>

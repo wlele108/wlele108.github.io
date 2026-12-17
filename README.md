@@ -1,6 +1,6 @@
 # Henry Wang Personal Website — Maintenance Manual
 
-This is the source of truth for the current local bilingual portfolio. The site is static: there is no framework, package manager, bundler, or server-side production runtime. The approved visual system is dark, cinematic, restrained, and editorial.
+This is the source of truth for the current local bilingual portfolio. The site is static: there is no framework, package manager, bundler, or server-side production runtime. The approved visual system is dark and photography-led. The homepage uses a single sans-serif (Inter) with a clear type scale, high-contrast text, and one repeated section pattern (see §2a). Gallery and Kitchen share the same tokens and type through `css/subpage-shell.css`.
 
 The source/development version documented here is:
 
@@ -10,34 +10,36 @@ This directory is **not** currently a Git repository. The separate local GitHub 
 
 ## 1. Information Architecture
 
-The permanent top-level navigation is:
+The top-level navigation (since 2026-12-17) is:
 
-1. Home
-2. Work
-3. Interests
-4. Contact
+1. CV / 简历 → `#cv`
+2. Projects / 项目 → `#projects`
+3. Interests / 兴趣 → `#interests`
+4. Contact / 联系 → `#contact`
 
-Header and footer navigation must always use these four items in this order.
+The brand ("Henry Wang") returns to `#home`; there is no separate Home item. Header, mobile menu, footer, and both child pages use these four items in this order, and the page scrolls in the same order (Hero → CV → Projects → Interests → Contact).
 
-`Work` contains Experience, Education, and Research. `Interests` contains Photography, Cooking, Tennis, Basketball, and Skiing.
+`CV` is the resume: Education then Work Experience. `Projects` holds research, investment work, signals, and topics of interest (data-driven, see §2b). `Interests` contains Photography, Cooking, Tennis, Basketball, and Skiing.
 
 The active pages are:
 
-- `index.html` — Home, Work, Interests, Contact, and the existing Research section.
+- `index.html` — Hero, CV, Projects, Interests, Contact.
 - `gallery.html` — Photography detail page beneath Interests.
 - `kitchen.html` — Cooking detail page beneath Interests.
 
-Gallery and Kitchen are child pages, not top-level navigation entries. On both child pages, Home, Work, Interests, and Contact point back to the corresponding `index.html` anchors.
+Gallery and Kitchen are child pages, not top-level navigation entries. On both child pages, CV, Projects, Interests, and Contact point back to the corresponding `index.html` anchors.
 
 ## 2. Active File and Folder Map
 
 | Path | Runtime role | Maintenance rule |
 |---|---|---|
-| `index.html` | Main portfolio, including the curated homepage Photography slideshow and Kitchen preview. | Preserve Work, Research, About, Contact, and current interactions unless a task explicitly targets them. |
+| `index.html` | Main portfolio: hero, CV (static markup), Projects (rendered from `PROJECT_DATA`), Interests with the Photography slideshow and Kitchen preview, Contact. | Add projects through `PROJECT_DATA` only (§2b); CV copy lives directly in the `#cv` markup. |
 | `gallery.html` | Production Photography archive, orientation filters, balanced rows, and lightbox. | This is the public Gallery target; layout reads only from centralized photo metadata. |
 | `gallery2.html` | Read-only experimental Gallery archive. | Superseded layout experiments only; do not edit, publish, or use as the Photography link target. |
 | `kitchen.html` | Data-driven bilingual Kitchen Notes archive. | Recipe content reads only from the recipe dataset. |
-| `css/subpage-shell.css` | Shared Gallery/Kitchen navigation, type, spacing, and footer shell. | Keep both child pages visually coherent. |
+| `css/home-v2.css` | Complete homepage stylesheet (layout, type, colour, responsive, touch). | `index.html` no longer loads Tailwind or inline override CSS; restyle the homepage here only. |
+| `index_pre_v2.html` | Backup of the homepage before the 2026-12-17 redesign. | Reference only; not linked or published. |
+| `css/subpage-shell.css` | Shared Gallery/Kitchen tokens, header, page intro, footer, and pill controls (filters/categories), matching `css/home-v2.css`. | Keep tokens identical to `home-v2.css`; legacy variable names (`--serif`, `--cyan`, `--quiet`, …) are aliases for page styles. |
 | `data/photo-metadata.js` | One metadata record per Gallery photograph. | Human-maintained location/style/comment fields and EXIF-derived fields live here. |
 | `data/recipes.js` | All 50 recipe records. | Chinese content follows the private source document; English remains a faithful companion. |
 | `scripts/build_photo_metadata.py` | Optional EXIF refresh utility. | Maintenance-only; the live website never requires Python. |
@@ -52,6 +54,47 @@ Gallery and Kitchen are child pages, not top-level navigation entries. On both c
 `gallery2.html`, other archived Gallery variants, old/trial HTML, `qixi-card/`, roulette files, notebooks, and unrelated experiments do not generate the active pages.
 
 `gallery2.html` specifically preserves superseded justified-row, fixed 4:5 frame, square-frame, and alternative fit-strategy tests. Future maintenance must not copy its accumulated override layers back into production. `gallery.html` is the Gallery source of truth.
+
+## 2a. Homepage Design System (2026-12-17)
+
+- **Stylesheet:** `css/home-v2.css` only. Tailwind CDN and the layered inline overrides were removed; Tailwind class names remain in the markup as inert hooks, and `.hidden` is defined locally for the language toggle.
+- **Type:** Inter 400/500/600 with PingFang SC / Noto Sans SC fallback. Name `clamp(2.75rem, 5.6vw, 4.5rem)` 600; section titles `clamp(1.75rem, 3vw, 2.25rem)` 600; entry titles 17px 600; body 15–16px.
+- **Colour tokens:** `--text` #eeeeec (headings), `--text-2` #c4c7c4 (body), `--text-3` #8f9491 (dates/meta), `--accent` #9fc4ca. Background alternates `--bg` / `--bg-alt` per section.
+- **One label style:** small uppercase accent "eyebrow" (About Me, CV group headings, project categories, interest index, contact headings, footer headings). Do not add other uppercase styles.
+- **Pill button** (`.pill-button`, `.is-active` = filled): CV download, project filters; same look as Gallery/Kitchen filters.
+- **Section pattern:** `.section-head` (title left, optional controls right) + 1px rule, then content. Page order matches the navigation.
+- **CV (resume layout):** mirrors `pdf/Resume.pdf` — group heading (Education, Work Experience) with rule; each `.cv-entry` is organisation **bold** + location right, role (accent) + dates right, then bullets. Inside a subtle `.cv-sheet` panel on desktop; on mobile the panel drops away and date · location sit on one line under the role.
+- **Projects:** see §2b.
+- **Social links:** icon-only round buttons (hero and Contact "Follow Me"); network names remain as `aria-label` and screen-reader text.
+- **Hero quick paths:** CV / Projects / Interests (title + one line). Contact row icons are hidden by CSS.
+- **Motion & feedback:**
+  - Scroll-spy: the nav item for the section in view is `.is-active` (`aria-current="location"`), with a sliding pill (`.nav-indicator`); a 2px accent progress line runs along the header bottom once scrolled. Nothing is active over the hero.
+  - Reveal: section heads, CV entries, project cards, interest tiles and contact columns fade/rise in once (`.reveal` → `.is-visible`, IntersectionObserver, short stagger).
+  - Hero content rises in on load; cards lift on hover, images zoom slightly, buttons press in.
+  - All motion is disabled under `prefers-reduced-motion`.
+- **Script:** one inline script handles language (re-renders dynamic project UI), mobile menu, smooth anchors (64px offset; sections also have `scroll-margin-top` for deep links from child pages), header state, scroll-spy, reveal, projects, and the Photography slideshow (unchanged logic).
+
+## 2b. Projects System
+
+Projects render from `PROJECT_DATA` in `index.html`. To add one (e.g. an investment idea or a signal), append a record:
+
+```js
+{
+  id: 'unique-slug',
+  category: 'investment',          // investment | research | product | community
+  image: 'img/your-image.jpg',
+  title:            { en: '…', zh: '…' },
+  shortDescription: { en: '…', zh: '…' },   // one line on the card
+  tags:             { en: ['…'], zh: ['…'] },
+  detailTitle:      { en: '…', zh: '…' },
+  details:          { en: ['…', '…'], zh: ['…', '…'] }   // bullets in the detail view
+}
+```
+
+- Filter chips are generated from `PROJECT_CATEGORIES` and only show categories that have at least one project, with counts. Labels: All / Investment & Signals / Research & Modeling / Product & Design / Community. Add a new category by adding a key there.
+- Cards are buttons; clicking opens a `<dialog>` detail view (image, category, title, tags, bullets) with previous/next (buttons or ← →), a counter scoped to the active filter, Esc/backdrop/× to close, and focus returned to the card. On mobile it is a bottom sheet.
+- Current category assignments: Derivative-Trading Simulation Fund → investment; Real Estate, Ghana, E-Payment, Autofocus CNN, Work-From-Home → research; USC Transportation Heatmap, Sickle Cell app → product; Tutoring → community.
+- The earlier hover-overlay and click-to-pin behaviour was replaced by the detail dialog.
 
 ## 3. Navigation, Language, and Content Boundaries
 
@@ -432,6 +475,16 @@ Before deployment, verify:
 - Classified the current EXIF-backed collection as 36 camera photographs and seven phone photographs; both Nikon bodies, Fujifilm, and Panasonic remain in Camera.
 - Combined capture-device selection with the existing All/Landscape/Portrait filters, pinned selection, count, overview, and lightbox sequence.
 - Modified only production `gallery.html` and this `README.md` for this revision.
+
+## Revision — 2026-12-17: Homepage Redesign
+
+- Re-designed `index.html` for readability and structure without changing any copy, links, data, or interactions (see §2a).
+- Added `css/home-v2.css`; removed Tailwind CDN, the Poppins/Open Sans/DM Sans/Newsreader/Material Icons font loads, and the inline editorial CSS from `index.html`.
+- Contact "Follow Me" LinkedIn/Instagram became icon-only buttons.
+- Previous homepage preserved as `index_pre_v2.html` (local reference only).
+- Follow-up (same day): aligned Gallery and Kitchen with the homepage. `css/subpage-shell.css` rewritten (Inter, 64px header with segmented language toggle and active-page underline, sans page intro, compact footer, shared pill controls); page-specific `<style>` blocks in `gallery.html` and `kitchen.html` restyled only (filters → pills, rounded checkboxes, readable labels, lightbox info card with location as title, recipe rows in sans with round +/× toggle, search label visually hidden as it repeats the placeholder). Body markup, scripts, Gallery row/balance logic, and all copy unchanged.
+- Second follow-up (same day): navigation became CV · Projects · Interests · Contact (Home folded into the brand) on all pages; CV rebuilt as a resume layout matching the PDF (Education first; copy carried over verbatim); Projects became a top-level, filterable, data-driven section with a detail dialog and `category` field; added scroll-spy with sliding indicator, header progress line, reveal-on-scroll, hero entrance, and hover/press feedback. New copy: nav/section labels CV/简历 and Projects/项目, hero path lines "Experience & education / 经历与教育" and "Research, investment ideas & signals / 研究、投资想法与信号", category labels, "Download PDF / 下载 PDF", dialog control labels.
+- Sync delta: `index.html`, `css/home-v2.css`, `css/subpage-shell.css`, `gallery.html`, `kitchen.html`, `README.md`. Do not publish `index_pre_v2.html`.
 
 ## Next GitHub Sync — Deployment Handoff
 
