@@ -760,6 +760,76 @@
         // ---------- Projects ----------
         const PROJECT_DATA = [
             {
+                id: 'etf-index-strategy-tests',
+                category: 'investment', // investment | research | product | community
+                image: 'img/vol-managed-spy.jpg',
+                title: {
+                    en: 'ETF & Index Strategy Tests',
+                    zh: 'ETF与指数策略检验'
+                },
+                shortDescription: {
+                    en: 'Four strategies tested out of sample, net of trading costs',
+                    zh: '四类策略的样本外检验（扣除交易成本）'
+                },
+                tags: {
+                    en: ['Quant Research', 'Machine Learning', 'Python', 'WRDS'],
+                    zh: ['量化研究', '机器学习', 'Python', 'WRDS']
+                },
+                detailTitle: {
+                    en: 'ETF & Index Strategy Tests (2026)',
+                    zh: 'ETF与指数策略检验（2026）'
+                },
+                details: {
+                    en: [
+                        'ETF fund flows: rebuilt the strategy of Brown, Davies & Ringgenberg (2021) from CRSP and ETF Global data; it reproduced on 2007–2016 but not on 2017–2025 (net Sharpe 0.21 and −0.04 against a pre-set bar of 0.5).',
+                        'SPY last half hour: ridge and tree models on 25 intraday features predicted the direction of the S&P 500 ETF with an out-of-sample AUC of 0.54, earning net 1.7 bp a day (Sharpe 1.0) in 2010–2021 before fading in 2024–2026.',
+                        'Volatility-managed S&P 500: scaled exposure with a HAR volatility forecast from 5-minute data; Sharpe 0.73 vs 0.57 for buy-and-hold in 2007–2021, but 0.34 vs 0.44 in the 2022–2025 holdout, so the edge came from 2008–09.',
+                        'Cross-asset trend on 11 ETFs (2008–2025): 4.4% a year with a worst drawdown of −14% against −52% for the S&P 500, a risk reducer rather than a source of alpha.'
+                    ],
+                    zh: [
+                        'ETF资金流：基于CRSP与ETF Global数据复现Brown、Davies和Ringgenberg（2021）的策略；2007–2016年结果可复现，2017–2025年则未通过（扣费后夏普比率0.21与−0.04，预设门槛0.5）。',
+                        'SPY尾盘半小时：以25个日内特征训练岭回归与树模型预测标普500 ETF涨跌，样本外AUC为0.54；2010–2021年扣费后日均1.7个基点（夏普1.0），2024–2026年失效。',
+                        '波动率管理的标普500：以5分钟数据的HAR波动率预测调整仓位；2007–2021年夏普0.73（买入持有0.57），但2022–2025年留出样本为0.34（买入持有0.44），优势主要来自2008–09年。',
+                        '11只ETF的跨资产趋势策略（2008–2025）：年化4.4%，最大回撤−14%（标普500为−52%）；能降低风险，但并非超额收益来源。'
+                    ]
+                }
+            },
+            {
+                id: 'equity-signal-research',
+                category: 'investment', // investment | research | product | community
+                image: 'img/reversal-costs.jpg',
+                title: {
+                    en: 'Equity Signals: Reversal & Beyond Fama-French',
+                    zh: '股票信号：反转效应与五因子之外'
+                },
+                shortDescription: {
+                    en: 'Pre-registered strategy tests on S&P 500 stocks',
+                    zh: '标普500成分股的预注册策略检验'
+                },
+                tags: {
+                    en: ['Quant Research', 'Asset Pricing', 'Python'],
+                    zh: ['量化研究', '资产定价', 'Python']
+                },
+                detailTitle: {
+                    en: 'Equity Signals: Reversal & Beyond Fama-French (2026)',
+                    zh: '股票信号：反转效应与五因子之外（2026）'
+                },
+                details: {
+                    en: [
+                        'Turned short-term reversal into trading strategies under a pre-registered protocol: rules and the pass bar fixed in advance, models trained on 2000–2015 and scored on 2016–2025.',
+                        "The effect is real: a week's losers beat its winners by 0.34% the next week (2000–2015), and one-day reversal earns 15.7% a year before costs.",
+                        'But the edge is about the size of the bid-ask spread: of 375 strategy books, only one passed the bar after costs, and it was fragile; the best cost-aware versions earned 4.0–4.6% a year (Sharpe 0.39–0.43).',
+                        'Screened investment, profitability, volume and earnings signals, plus a composite of 40 published signals, on S&P 500 stocks; none added return beyond the Fama-French five factors, momentum and reversal.'
+                    ],
+                    zh: [
+                        '在预注册框架下将短期反转效应转化为交易策略：规则与通过门槛事先固定，模型以2000–2015年训练、2016–2025年检验。',
+                        '效应真实存在：2000–2015年，一周内的输家在下一周跑赢赢家0.34%；扣费前，一日反转策略年化收益15.7%。',
+                        '但优势与买卖价差相当：375个策略组合中，扣费后仅一个通过门槛且不稳健；考虑成本的最佳版本年化4.0–4.6%（夏普0.39–0.43）。',
+                        '在标普500成分股上筛查投资、盈利能力、成交量与盈利类信号，以及由40个已发表信号构成的综合指标，均未在Fama-French五因子、动量与反转之外带来超额收益。'
+                    ]
+                }
+            },
+            {
                 id: 'derivative-trading-simulation-fund',
                 category: 'investment', // investment | research | product | community
                 image: 'img/trade.jpg',
@@ -791,6 +861,41 @@
                         '制定期权估值与交易策略以实现风险最小化，整合期权价差、二叉树定价模型等进阶方法。',
                         '纳入对经济事件（如央行政策调整、GDP数据发布）及企业事件（如财报披露、股息宣告）的实时调整机制。',
                         '确保衍生品估值反映宏观经济不确定性与企业特定风险，助力数据驱动的交易决策与市场适应能力。'
+                    ]
+                }
+            },
+            {
+                id: 'short-term-reversal-research',
+                category: 'research', // investment | research | product | community
+                image: 'img/reversal-vix.jpg',
+                title: {
+                    en: 'Short-Term Reversal in S&P 500 Stocks',
+                    zh: '标普500股票的短期反转效应'
+                },
+                shortDescription: {
+                    en: 'Behavioral finance research at Chicago Booth',
+                    zh: '芝加哥大学布斯商学院行为金融研究'
+                },
+                tags: {
+                    en: ['Behavioral Finance', 'Econometrics', 'Python'],
+                    zh: ['行为金融', '计量经济学', 'Python']
+                },
+                detailTitle: {
+                    en: 'Conditional Short-Term Reversal in S&P 500 Stocks (2026)',
+                    zh: '标普500股票的条件短期反转效应（2026）'
+                },
+                details: {
+                    en: [
+                        'Studied whether S&P 500 stocks that rise or fall sharply in a week reverse the following week, after removing Fama-French five-factor exposure, across 1,080 stocks from 2000 to 2025.',
+                        'Compared news, liquidity, lottery-type (MAX) and market-fear (VIX) predictors with expanding-window cross-validation over 20 test years (2006–2025).',
+                        'Found that only the VIX, fitted with ridge regression, beat the baseline forecast, and 83–104% of its gain came from the 88 weeks with the VIX at 30 or above.',
+                        'Held out the Magnificent Seven: they did not reverse after gains, and the model missed them mainly because they beat other stocks by 0.32 percentage points a week; reports written in English and Chinese.'
+                    ],
+                    zh: [
+                        '研究标普500成分股在一周内大涨或大跌后，下一周是否出现反转；剔除Fama-French五因子暴露，覆盖2000–2025年共1,080只股票。',
+                        '以扩展窗口交叉验证（2006–2025年共20个检验年度）比较新闻、流动性、彩票型（MAX）与市场恐慌（VIX）等预测变量。',
+                        '发现仅以岭回归拟合的VIX能稳定优于基准预测，且其83–104%的增益来自VIX不低于30的88周。',
+                        '单独检验“七巨头”：其上涨后并未反转，模型误差主要源于它们每周跑赢其他股票0.32个百分点；研究报告以中英文撰写。'
                     ]
                 }
             },
